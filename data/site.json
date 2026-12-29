@@ -1,0 +1,8 @@
+{
+ "name": "LeanMLLM Hub",
+ "description": "Papers on visual token pruning and compact architectures for multimodal large language models, updated daily from arXiv.",
+ "survey_title": "Prune or Train Small? Rethinking Efficiency in Multimodal Large Language Models",
+ "survey_url": "",
+ "tool_url": "https://yvonapedo.github.io/vlm_hub/index.html",
+ "repo_url": ""
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{{DESCRIPTION}}">
+<title>{{NAME}}: token pruning and compact multimodal models</title>
+<link rel="icon" href="static/icon.svg" type="image/svg+xml">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<link rel="stylesheet" href="static/style.css?v={{VERSION}}">
+</head>
+<body>
+<a class="skip" href="#papers">Skip to papers</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="static/icon.svg" alt="" width="30" height="30">{{NAME}}</a>
+    <nav aria-label="Project links">{{SURVEY}}{{TOOL}}{{REPO}}<button type="button" id="theme">Dark</button></nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1>Prune a large model, <span>or train a small one?</span></h1>
+      <p class="lede">Two routes to efficient multimodal language models, in one searchable collection: visual token pruning, and architectures that are compact by design.</p>
+      <p class="fresh"><strong>{{COUNT}} papers.</strong> New arXiv papers are added every day. Last checked {{UPDATED}}.</p>
+    </div>
+    <figure class="toy">
+      <canvas id="toy" width="528" height="528" role="img" aria-label="A picture split into 576 patches, with only the selected patches shown"></canvas>
+      <figcaption>
+        <div class="budget" role="group" aria-label="Visual tokens kept">
+          <button type="button" data-keep="576" aria-pressed="false">576</button><button type="button" data-keep="192" aria-pressed="false">192</button><button type="button" data-keep="64" aria-pressed="true">64</button><button type="button" data-keep="32" aria-pressed="false">32</button>
+          <span>tokens kept</span>
+        </div>
+        <p>A toy example: patches are kept for being unlike those already chosen, by colour and position.</p>
+      </figcaption>
+    </figure>
+  </section>
+
+  <nav class="routes" id="collections" aria-label="Collections"></nav>
+
+  <div class="library">
+    <aside>
+      <label class="side-label" for="view">Organise by</label>
+      <select id="view"></select>
+      <nav id="categories" aria-label="Categories"></nav>
+      <p class="suggest">{{SUGGEST}}</p>
+    </aside>
+    <section id="papers" tabindex="-1" aria-label="Papers">
+      <div class="tools">
+        <label class="sr" for="search">Search title, author, method or arXiv ID</label>
+        <input id="search" type="search" placeholder="Search title, author, method or arXiv ID" autocomplete="off">
+        <div class="filters">
+          <label>Year <select id="year"><option value="">All</option></select></label>
+          <label>Source <select id="source"><option value="">All</option><option value="survey">In the survey</option><option value="auto">Added automatically</option></select></label>
+          <label class="check"><input id="code" type="checkbox"> With code</label>
+          <button type="button" id="reset">Reset</button>
+          <button type="button" id="export">Export BibTeX</button>
+        </div>
+        <p class="status"><span id="count" role="status" aria-live="polite"></span><span class="key"><i class="tag maybe">Dashed labels</i> have not been checked against the full paper.</span></p>
+      </div>
+      <div id="list"></div>
+      <noscript><p>Search and grouping need JavaScript. The full list is below.</p>{{FALLBACK}}</noscript>
+    </section>
+  </div>
+</main>
+<footer class="site"><div class="wrap">Paper metadata from arXiv. Thank you to arXiv for use of its open access interoperability. Layout inspired by <a href="https://nick7nlp.github.io/OPDHub/">OPDHub</a>. <a href="papers.json">Download the data</a></div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="static/papers.js?v={{VERSION}}"></script>
+<script src="static/app.js?v={{VERSION}}"></script>
+</body>
+</html>

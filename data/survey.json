@@ -1,0 +1,3332 @@
+{
+ "papers": [
+  {
+   "abstract": "Vision-Language Models (VLMs), such as GPT-4V and Llama 3.2 vision, have garnered significant research attention for their ability to leverage Large Language Models (LLMs) in multimodal tasks. However, their potential is constrained by inherent challenges, including proprietary restrictions, substantial computational demands, and limited accessibility. Smaller models, such as GIT and BLIP, exhibit marked limitations, often failing to generate coherent and consistent text beyond a few tokens, even with extensive training. This underscores a pivotal inquiry: how small can a VLM be and still produce fluent and consistent text? Drawing inspiration from the exceptional learning process of 3-4 year old children, who rely heavily on visual cues for understanding and communication, we introduce two novel datasets: ShortDesc (featuring concise image descriptions) and LongDesc (containing more detailed image descriptions). These datasets consist of image-text pairs where the text is restricted to the simple vocabulary and syntax typically used by young children, generated with a scaled-down model, GPT-4o. Using these datasets, we demonstrate that it is possible to train VLMs that are significantly smaller, up to 10 times smaller than state of the art(SOTA) small VLMs while maintaining architectural simplicity. To evaluate the outputs, we leverage GPT-4o to grade the text, as if stories written by students, on creativity, meaningfulness, and consistency, assigning scores out of 10. This method addresses limitations of standard benchmarks by accommodating unstructured outputs and providing a multidimensional evaluation of the model capabilities. Our findings contribute to the development of lightweight, accessible multimodal models for resource constrained environments.",
+   "arxiv": "2502.07838",
+   "authors": [
+    "Mukund Agarwalla",
+    "Himanshu Kumar",
+    "Raj Dandekar",
+    "Rajat Dandekar",
+    "Sreedath Panat"
+   ],
+   "code": "",
+   "date": "2025-02-11",
+   "doi": "",
+   "key": "agarwalla2025nanovlms",
+   "labels": {
+    "Component (where)": [
+     "Language backbone"
+    ],
+    "Lifecycle (when)": [
+     "Design-time (native or assembled)"
+    ],
+    "Scale": [
+     "Sub-1B"
+    ]
+   },
+   "name": "NanoVLMs",
+   "provisional": [],
+   "source": "survey",
+   "title": "NanoVLMs: How small can we go and still make coherent Vision Language Models?",
+   "topic": "compact-vlm",
+   "url": "",
+   "venue": ""
+  },
+  {
+   "abstract": "Large Multimodal Models (LMMs) have emerged as powerful models capable of understanding various data modalities, including text, images, and videos. LMMs encode both text and visual data into tokens that are then combined and processed by an integrated Large Language Model (LLM). Including visual tokens substantially increases the total token count, often by thousands. The increased input length for LLM significantly raises the complexity of inference, resulting in high latency in LMMs. To address this issue, token pruning methods, which remove part of the visual tokens, are proposed. The existing token pruning methods either require extensive calibration and fine-tuning or rely on suboptimal importance metrics which results in increased redundancy among the retained tokens. In this paper, we first formulate token pruning as Max-Min Diversity Problem (MMDP) where the goal is to select a subset such that the diversity among the selected tokens is maximized. Then, we solve the MMDP to obtain the selected subset and prune the rest. The proposed method, DivPrune, reduces redundancy and achieves the highest diversity of the selected tokens. By ensuring high diversity, the selected tokens better represent the original tokens, enabling effective performance even at high pruning ratios without requiring fine-tuning. Extensive experiments with various LMMs show that DivPrune achieves state-of-the-art accuracy over 16 image- and video-language datasets. Additionally, DivPrune reduces both the end-to-end latency and GPU memory usage for the tested models. The code is available $\\hrefhttps://github.com/vbdi/divprunehere$.",
+   "arxiv": "2503.02175",
+   "authors": [
+    "Saeed Ranjbar Alvar",
+    "Gursimran Singh",
+    "Mohammad Akbari",
+    "Yong Zhang"
+   ],
+   "code": "https://github.com/vbdi/divprune",
+   "date": "2025-03-04",
+   "doi": "10.1109/CVPR52734.2025.00877",
+   "key": "alvar2025divprune",
+   "labels": {
+    "Budget Allocation": [
+     "Fixed ratio"
+    ],
+    "Input Scope": [
+     "Single image"
+    ],
+    "Pruning Stage": [
+     "Projector / Pre-LLM"
+    ],
+    "Query Conditioning": [
+     "Query-agnostic"
+    ],
+    "Reduction Operation": [
+     "Drop"
+    ],
+    "Scoring Signal": [
+     "Feature similarity / geometry"
+    ],
+    "Selection Objective": [
+     "Diversity / coverage-based"
+    ]
+   },
+   "name": "DivPrune",
+   "provisional": [],
+   "source": "survey",
+   "title": "DivPrune: Diversity-based Visual Token Pruning for Large Multimodal Models",
+   "topic": "image-pruning",
+   "url": "",
+   "venue": "CVPR 2025"
+  },
+  {
+   "abstract": "Vision-Language Models (VLMs) and Vision-Language-Action (VLA) models process hundreds of visual tokens, making visual representations a major computational bottleneck. We argue that visual token pruning should be formulated not as identifying individually important tokens, but as preserving the dominant low-rank spectral structure of the visual representation. Based on this formulation, we introduce SVD-Prune, a training-free framework that leverages Singular Value Decomposition (SVD) and statistical leverage scores for globally informed token selection. SVD-Prune is architecture-agnostic and can be applied at different stages of the multimodal pipeline, including encoder-side, decoder-side, and hybrid configurations Extensive experiments across VLM and VLA benchmarks demonstrate strong robustness under extreme compression. SVD-Prune reduces the visual token. SVD-Prune cuts the visual token budget by up to 99.3%, while, at a 16-token budget, encoder-side pruning lowers inference FLOPs by 82.4% and achieves a 4.18x end-to-end speedup, including pruning overhead.",
+   "arxiv": "2611.02284",
+   "authors": [
+    "Yvon Apedo",
+    "Martyna Poreba",
+    "Michal Szczepanski",
+    "Samia Bouchafa"
+   ],
+   "code": "https://github.com/anoncvlab/svdPrune",
+   "date": "2026-11-01",
+   "doi": "",
+   "key": "apedo2026svdprune",
+   "labels": {
+    "Budget Allocation": [
+     "Fixed ratio"
+    ],
+    "Input Scope": [
+     "Single image"
+    ],
+    "Pruning Stage": [
+     "Multi-stage"
+    ],
+    "Query Conditioning": [
+     "Query-agnostic"
+    ],
+    "Reduction Operation": [
+     "Drop"
+    ],
+    "Scoring Signal": [
+     "Spectral / subspace"
+    ],
+    "Selection Objective": [
+     "Subspace / reconstruction-based"
+    ]
+   },
+   "name": "SVD-Prune",
+   "provisional": [],
+   "source": "survey",
+   "title": "SVD-Prune: Spectral Vision Token Pruning under Extreme Compression",
+   "topic": "image-pruning",
+   "url": "https://arxiv.org/abs/2611.02284",
+   "venue": "WACV 2027"
+  },
+  {
+   "abstract": "High-resolution Vision-Language Models (VLMs) are widely used in multimodal tasks to enhance accuracy by preserving detailed image information. However, these models often generate an excessive number of visual tokens due to the need to encode multiple partitions of a high-resolution image input. Processing such a large number of visual tokens through multiple transformer networks poses significant computational challenges, particularly for resource-constrained commodity GPUs. To address this challenge, we propose High-Resolution Early Dropping (HiRED), a plug-and-play token-dropping method designed to operate within a fixed token budget. HiRED leverages the attention of CLS token in the vision transformer (ViT) to assess the visual content of the image partitions and allocate an optimal token budget for each partition accordingly. The most informative visual tokens from each partition within the allocated budget are then selected and passed to the subsequent Large Language Model (LLM). We showed that HiRED achieves superior accuracy and performance, compared to existing token-dropping methods. Empirically, HiRED-20% (i.e., a 20% token budget) on LLaVA-Next-7B achieves a 4.7x increase in token generation throughput, reduces response latency by 78%, and saves 14% of GPU memory for single inference on an NVIDIA TESLA P40 (24 GB). For larger batch sizes (e.g., 4), HiRED-20% prevents out-of-memory errors by cutting memory usage by 30%, while preserving throughput and latency benefits. Code - https://github.com/hasanar1f/HiRED",
+   "arxiv": "2408.10945",
+   "authors": [
+    "Kazi Hasan Ibn Arif",
+    "JinYi Yoon",
+    "Dimitrios S. Nikolopoulos",
+    "Hans Vandierendonck",
+    "Deepu John",
+    "Bo Ji"
+   ],
+   "code": "https://github.com/hasanar1f/HiRED",
+   "date": "2024-08-20",
+   "doi": "",
+   "key": "arif2025hired",
+   "labels": {
+    "Budget Allocation": [
+     "Adaptive (input-dependent)"
+    ],
+    "Input Scope": [
+     "High-resolution / text-rich"
+    ],
+    "Pruning Stage": [
+     "Vision encoder"
+    ],
+    "Query Conditioning": [
+     "Query-agnostic"
+    ],
+    "Reduction Operation": [
+     "Drop"
+    ],
+    "Scoring Signal": [
+     "Attention-based"
+    ],
+    "Selection Objective": [
+     "Importance-based"
+    ]
+   },
+   "name": "HiRED",
+   "provisional": [],
+   "source": "survey",
+   "title": "HiRED: Attention-Guided Token Dropping for Efficient Inference of High-Resolution Vision-Language Models",
+   "topic": "image-pruning",
+   "url": "",
+   "venue": "AAAI 2025"
+  },
+  {
+   "abstract": "PaliGemma is an open Vision-Language Model (VLM) that is based on the SigLIP-So400m vision encoder and the Gemma-2B language model. It is trained to be a versatile and broadly knowledgeable base model that is effective to transfer. It achieves strong performance on a wide variety of open-world tasks. We evaluate PaliGemma on almost 40 diverse tasks including standard VLM benchmarks, but also more specialized tasks such as remote-sensing and segmentation.",
+   "arxiv": "2407.07726",
+   "authors": [
+    "Lucas Beyer",
+    "Andreas Steiner",
+    "André Susano Pinto",
+    "Alexander Kolesnikov",
+    "Xiao Wang",
+    "Daniel Salz",
+    "Maxim Neumann",
+    "Ibrahim Alabdulmohsin",
+    "Michael Tschannen",
+    "Emanuele Bugliarello",
+    "Thomas Unterthiner",
+    "Daniel Keysers",
+    "Skanda Koppula",
+    "Fangyu Liu",
+    "Adam Grycner",
+    "Alexey Gritsenko",
+    "Neil Houlsby",
+    "Manoj Kumar",
+    "Keran Rong",
+    "Julian Eisenschlos",
+    "Rishabh Kabra",
+    "Matthias Bauer",
+    "Matko Bošnjak",
+    "Xi Chen",
+    "Matthias Minderer",
+    "Paul Voigtlaender",
+    "Ioana Bica",
+    "Ivana Balazevic",
+    "Joan Puigcerver",
+    "Pinelopi Papalampidi",
+    "Olivier Henaff",
+    "Xi Xiong",
+    "Radu Soricut",
+    "Jeremiah Harmsen",
+    "Xiaohua Zhai"
+   ],
+   "code": "",
+   "date": "2024-07-10",
+   "doi": "",
+   "key": "beyer2024paligemma",
+   "labels": {
+    "Scale": [
+     "3--8B (borderline)"
+    ]
+   },
+   "name": "PaliGemma",
+   "provisional": [
+    "Scale"
+   ],
+   "source": "survey",
+   "title": "PaliGemma: A versatile 3B VLM for transfer",
+   "topic": "compact-vlm",
+   "url": "",
+   "venue": ""
+  },
+  {
+   "abstract": "By transferring knowledge from large, diverse, task-agnostic datasets, modern machine learning models can solve specific downstream tasks either zero-shot or with small task-specific datasets to a high level of performance. While this capability has been demonstrated in other fields such as computer vision, natural language processing or speech recognition, it remains to be shown in robotics, where the generalization capabilities of the models are particularly critical due to the difficulty of collecting real-world robotic data. We argue that one of the keys to the success of such general robotic models lies with open-ended task-agnostic training, combined with high-capacity architectures that can absorb all of the diverse, robotic data. In this paper, we present a model class, dubbed Robotics Transformer, that exhibits promising scalable model properties. We verify our conclusions in a study of different model classes and their ability to generalize as a function of the data size, model size, and data diversity based on a large-scale data collection on real robots performing real-world tasks. The project's website and videos can be found at robotics-transformer1.github.io",
+   "arxiv": "2212.06817",
+   "authors": [
+    "Anthony Brohan",
+    "Noah Brown",
+    "Justice Carbajal",
+    "Yevgen Chebotar",
+    "Joseph Dabis",
+    "Chelsea Finn",
+    "Keerthana Gopalakrishnan",
+    "Karol Hausman",
+    "Alex Herzog",
+    "Jasmine Hsu",
+    "Julian Ibarz",
+    "Brian Ichter",
+    "Alex Irpan",
+    "Tomas Jackson",
+    "Sally Jesmonth",
+    "Nikhil J Joshi",
+    "Ryan Julian",
+    "Dmitry Kalashnikov",
+    "Yuheng Kuang",
+    "Isabel Leal",
+    "Kuang-Huei Lee",
+    "Sergey Levine",
+    "Yao Lu",
+    "Utsav Malla",
+    "Deeksha Manjunath",
+    "Igor Mordatch",
+    "Ofir Nachum",
+    "Carolina Parada",
+    "Jodilyn Peralta",
+    "Emily Perez",
+    "Karl Pertsch",
+    "Jornell Quiambao",
+    "Kanishka Rao",
+    "Michael Ryoo",
+    "Grecia Salazar",
+    "Pannag Sanketi",
+    "Kevin Sayed",
+    "Jaspiar Singh",
+    "Sumedh Sontakke",
+    "Austin Stone",
+    "Clayton Tan",
+    "Huong Tran",
+    "Vincent Vanhoucke",
+    "Steve Vega",
+    "Quan Vuong",
+    "Fei Xia",
+    "Ted Xiao",
+    "Peng Xu",
+    "Sichun Xu",
+    "Tianhe Yu",
+    "Brianna Zitkovich"
+   ],
+   "code": "",
+   "date": "2022-12-13",
+   "doi": "",
+   "key": "brohan2022rt",
+   "labels": {
+    "Component (where)": [
+     "Action head (VLA only)"
+    ],
+    "VLA Coupling and Execution": [
+     "Monolithic single stream"
+    ]
+   },
+   "name": "RT-1",
+   "provisional": [],
+   "source": "survey",
+   "title": "RT-1: Robotics Transformer for Real-World Control at Scale",
+   "topic": "compact-vla",
+   "url": "",
+   "venue": ""
+  },
+  {
+   "abstract": "Large Multimodal Models (LMMs) such as LLaVA have shown strong performance in visual-linguistic reasoning. These models first embed images into a fixed large number of visual tokens and then feed them into a Large Language Model (LLM). However, this design causes an excessive number of tokens for dense visual scenarios such as high-resolution images and videos, leading to great inefficiency. While token pruning/merging methods do exist, they produce a single length output for each image and do not afford flexibility in trading off information density v.s. efficiency. Inspired by the concept of Matryoshka Dolls, we propose M3: Matryoshka Multimodal Models, which learns to represent visual content as nested sets of visual tokens that capture information across multiple coarse-to-fine granularities. Our approach offers several unique benefits for LMMs: (1) One can explicitly control the visual granularity per test instance during inference, e.g. , adjusting the number of tokens used to represent an image based on the anticipated complexity or simplicity of the content; (2) M3 provides a framework for analyzing the granularity needed for existing datasets, where we find that COCO-style benchmarks only need around 9 visual tokens to obtain accuracy similar to that of using all 576 tokens; (3) Our approach provides a foundation to explore the best trade-off between performance and visual token length at sample level, where our investigation reveals that a large gap exists between the oracle upper bound and current fixed-scale representations.",
+   "arxiv": "2405.17430",
+   "authors": [
+    "Mu Cai",
+    "Jianwei Yang",
+    "Jianfeng Gao",
+    "Yong Jae Lee"
+   ],
+   "code": "",
+   "date": "2024-05-27",
+   "doi": "",
+   "key": "cai2024matryoshka",
+   "labels": {
+    "Component (where)": [
+     "Connector and visual token budget"
+    ]
+   },
+   "name": "Matryoshka",
+   "provisional": [],
+   "source": "survey",
+   "title": "Matryoshka Multimodal Models",
+   "topic": "token-compression",
+   "url": "",
+   "venue": "ICLR 2025"
+  },
+  {
+   "abstract": "The success of Large Language Models (LLMs) has inspired the development of Multimodal Large Language Models (MLLMs) for unified understanding of vision and language. However, the increasing model size and computational complexity of large-scale MLLMs (l-MLLMs) limit their use in resource-constrained scenarios. Although small-scale MLLMs (s-MLLMs) are designed to reduce computational costs, they typically suffer from performance degradation. To mitigate this limitation, we propose a novel LLaVA-KD framework to transfer knowledge from l-MLLMs to s-MLLMs. Specifically, we introduce Multimodal Distillation (MDist) to transfer teacher model's robust representations across both visual and linguistic modalities, and Relation Distillation (RDist) to transfer teacher model's ability to capture visual token relationships. Additionally, we propose a three-stage training scheme to fully exploit the potential of the proposed distillation strategy: 1) Distilled Pre-Training to strengthen the alignment between visual-linguistic representations in s-MLLMs, 2) Supervised Fine-Tuning to equip the s-MLLMs with multimodal understanding capacity, and 3) Distilled Fine-Tuning to refine s-MLLM's knowledge. Our approach significantly improves s-MLLMs performance without altering the model architecture. Extensive experiments and ablation studies validate the effectiveness of each proposed component. Code will be available at https://github.com/Fantasyele/LLaVA-KD.",
+   "arxiv": "2410.16236",
+   "authors": [
+    "Yuxuan Cai",
+    "Jiangning Zhang",
+    "Haoyang He",
+    "Xinwei He",
+    "Ao Tong",
+    "Zhenye Gan",
+    "Chengjie Wang",
+    "Zhucun Xue",
+    "Yong Liu",
+    "Xiang Bai"
+   ],
+   "code": "https://github.com/Fantasyele/LLaVA-KD",
+   "date": "2024-10-21",
+   "doi": "",
+   "key": "cai2025llavakd",
+   "labels": {
+    "Lifecycle (when)": [
+     "Training-time (distillation, QAT, learned pruning)"
+    ]
+   },
+   "name": "LLaVA-KD",
+   "provisional": [],
+   "source": "survey",
+   "title": "LLaVA-KD: A Framework of Distilling Multimodal Large Language Models",
+   "topic": "distill-quant",
+   "url": "",
+   "venue": "ICCV 2025"
+  },
+  {
+   "abstract": "In this study, we identify the inefficient attention phenomena in Large Vision-Language Models (LVLMs), notably within prominent models like LLaVA-1.5, QwenVL-Chat and Video-LLaVA. We find out that the attention computation over visual tokens is of extreme inefficiency in the deep layers of popular LVLMs, suggesting a need for a sparser approach compared to textual data handling. To this end, we introduce FastV, a versatile plug-and-play method designed to optimize computational efficiency by learning adaptive attention patterns in early layers and pruning visual tokens in subsequent ones. Our evaluations demonstrate FastV's ability to dramatically reduce computational costs (e.g., a 45 reduction in FLOPs for LLaVA-1.5-13B) without sacrificing performance in a wide range of image and video understanding tasks. The computational efficiency and performance trade-off of FastV are highly customizable and pareto-efficient. It can compress the FLOPs of a 13B-parameter model to achieve a lower budget than that of a 7B-parameter model, while still maintaining superior performance. We believe FastV has practical values for deployment of LVLMs in edge devices and commercial models. Code is released at https://github.com/pkunlp-icler/FastV.",
+   "arxiv": "2403.06764",
+   "authors": [
+    "Liang Chen",
+    "Haozhe Zhao",
+    "Tianyu Liu",
+    "Shuai Bai",
+    "Junyang Lin",
+    "Chang Zhou",
+    "Baobao Chang"
+   ],
+   "code": "https://github.com/pkunlp-icler/FastV",
+   "date": "2024-03-11",
+   "doi": "10.1007/978-3-031-73004-7_2",
+   "key": "chen2024fastv",
+   "labels": {
+    "Budget Allocation": [
+     "Fixed ratio"
+    ],
+    "Input Scope": [
+     "Single image"
+    ],
+    "Pruning Stage": [
+     "Intra-LLM"
+    ],
+    "Query Conditioning": [
+     "Query-aware"
+    ],
+    "Reduction Operation": [
+     "Drop"
+    ],
+    "Scoring Signal": [
+     "Attention-based"
+    ],
+    "Selection Objective": [
+     "Importance-based"
+    ]
+   },
+   "name": "FastV",
+   "provisional": [],
+   "source": "survey",
+   "title": "An Image is Worth 1/2 Tokens After Layer 2: Plug-and-Play Inference Acceleration for Large Vision-Language Models",
+   "topic": "image-pruning",
+   "url": "",
+   "venue": "ECCV 2024"
+  },
+  {
+   "abstract": "Unlike offline processing, streaming video vision-language models face two fundamental constraints: causality and accumulation. Causality prevents access to future frames that offline methods exploit, while accumulation causes tokens to grow unbounded, creating efficiency bottlenecks. However, existing approaches only regulate post-LLM kv-cache, leaving costly pre-LLM prefill unchanged. We introduce StreamingTOM, a training-free, plug-and-play two-stage framework that addresses both pre-LLM and post-LLM bottlenecks. Causal Temporal Reduction imposes a fixed per-frame budget and selects tokens based on adjacent-frame changes and token saliency, drastically reducing per-frame prefill cost by processing only a compact subset of visual tokens, ensuring predictable latency. Online Quantized Memory stores tokens in 4-bit format, retrieves relevant groups on demand, and dequantizes them, keeping the active kv-cache bounded regardless of stream length. Experiments demonstrate our method achieves 15.7× kv-cache compression ratio; compared to prior SOTA (LiveVLM), it delivers 1.2× lower peak memory and 2× faster TTFT. StreamingTOM achieves state-of-the-art accuracy among training-free methods with an average of 63.8% on offline benchmarks and 55.8% accuracy and 3.7 score on RVS. These results demonstrate that real-time streaming video understanding with bounded active memory is achievable without model retraining.",
+   "arxiv": "2510.18269",
+   "authors": [
+    "Xueyi Chen",
+    "Keda Tao",
+    "Kele Shao",
+    "Huan Wang"
+   ],
+   "code": "",
+   "date": "2025-10-21",
+   "doi": "",
+   "key": "chen2026streamingtom",
+   "labels": {
+    "Input Scope": [
+     "Video / streaming"
+    ],
+    "Reduction Operation": [
+     "Merge / compress"
+    ]
+   },
+   "name": "StreamingTOM",
+   "provisional": [
+    "Reduction Operation",
+    "Input Scope"
+   ],
+   "source": "survey",
+   "title": "StreamingTOM: Streaming Token Compression for Efficient Video Understanding",
+   "topic": "video-pruning",
+   "url": "",
+   "venue": "CVPR 2026"
+  },
+  {
+   "abstract": "We present MobileVLM, a competent multimodal vision language model (MMVLM) targeted to run on mobile devices. It is an amalgamation of a myriad of architectural designs and techniques that are mobile-oriented, which comprises a set of language models at the scale of 1.4B and 2.7B parameters, trained from scratch, a multimodal vision model that is pre-trained in the CLIP fashion, cross-modality interaction via an efficient projector. We evaluate MobileVLM on several typical VLM benchmarks. Our models demonstrate on par performance compared with a few much larger models. More importantly, we measure the inference speed on both a Qualcomm Snapdragon 888 CPU and an NVIDIA Jeston Orin GPU, and we obtain state-of-the-art performance of 21.5 tokens and 65.3 tokens per second, respectively. Our code will be made available at: https://github.com/Meituan-AutoML/MobileVLM.",
+   "arxiv": "2312.16886",
+   "authors": [
+    "Xiangxiang Chu",
+    "Limeng Qiao",
+    "Xinyang Lin",
+    "Shuang Xu",
+    "Yang Yang",
+    "Yiming Hu",
+    "Fei Wei",
+    "Xinyu Zhang",
+    "Bo Zhang",
+    "Xiaolin Wei",
+    "Chunhua Shen"
+   ],
+   "code": "https://github.com/Meituan-AutoML/MobileVLM",
+   "date": "2023-12-28",
+   "doi": "",
+   "key": "chu2023mobilevlm",
+   "labels": {
+    "Component (where)": [
+     "Connector and visual token budget"
+    ],
+    "Lifecycle (when)": [
+     "Design-time (native or assembled)"
+    ],
+    "Scale": [
+     "1--3B"
+    ]
+   },
+   "name": "MobileVLM",
+   "provisional": [],
+   "source": "survey",
+   "title": "MobileVLM : A Fast, Strong and Open Vision Language Assistant for Mobile Devices",
+   "topic": "compact-vlm",
+   "url": "",
+   "venue": ""
+  },
+  {
+   "abstract": "Visual token pruning reduces the inference cost of multimodal large language models, but a fixed token ratio is poorly matched to text-rich inputs. In OCR-centric tasks, decisive evidence can be a small number, label, or field whose relevance is specified by the question; indiscriminate pruning can erase that evidence while retaining visually salient but irrelevant regions. We present ET-Prune, a training-free framework that casts pruning as evidence allocation. It derives question-conditioned evidence from a decoder-side partial query-key block, safeguards text-like spatial regions, and converts evidence uncertainty and density into a sample-specific token floor. Three progressive middle-layer events then move the sequence toward this budget, retaining more tokens for diffuse or text-dense evidence and pruning concentrated evidence more aggressively. At the observed point estimates from one deterministic pass per configuration, ET-Prune leads or ties among pruned methods in all six backbone-benchmark comparisons at roughly half tokens. On OCRBench-v2, it leads the strongest pruned baselines by 1.80 and 0.68 percentage points on Qwen3-VL-8B and InternVL3.5-8B, respectively, while retaining about half of the visual tokens; on MMBench v1.1, it reaches 0.8467 circular exact-matching accuracy versus 0.8437 for Vanilla at 54.45% average visual-token retention. These results show a favorable observed quality-cost trade-off for evidence-aware dynamic budgeting in text-rich multimodal inference.",
+   "arxiv": "2608.01979",
+   "authors": [
+    "Zizhong Ding",
+    "Junxian Li",
+    "Kai Liu",
+    "Shaoqiu Zhang",
+    "Xiao Xiao",
+    "Linghe Kong",
+    "Yulun Zhang"
+   ],
+   "code": "https://github.com/Labyrinth0419/ET-Prune",
+   "date": "2026-08-03",
+   "doi": "",
+   "key": "ding2026etprune",
+   "labels": {
+    "Budget Allocation": [
+     "Adaptive (input-dependent)"
+    ],
+    "Input Scope": [
+     "High-resolution / text-rich"
+    ],
+    "Pruning Stage": [
+     "Projector / Pre-LLM"
+    ],
+    "Query Conditioning": [
+     "Query-aware"
+    ]
+   },
+   "name": "ET-Prune",
+   "provisional": [
+    "Pruning Stage",
+    "Query Conditioning",
+    "Budget Allocation",
+    "Input Scope"
+   ],
+   "source": "survey",
+   "title": "ET-Prune: Evidence-Aware Dynamic Budgeting for Visual Token Pruning in Text-Rich MLLMs",
+   "topic": "image-pruning",
+   "url": "",
+   "venue": ""
+  },
+  {
+   "abstract": "Recent works on accelerating Vision-Language Models achieve strong performance across a variety of vision-language tasks despite highly compressing visual information. In this work, we examine the popular acceleration approach of early pruning of visual tokens inside the language model. Surprisingly, we find that while strong performance is maintained across many tasks, it exhibits drastically different behavior for a subset of vision-centric tasks such as localization. Upon further investigation, we uncover a core issue with the acceleration approach where most tokens towards the top of the image are pruned away. Yet, on many benchmarks aiming to evaluate vision-centric capabilities, strong performance persists with the flawed pruning strategy, highlighting these benchmarks' limited ability to assess fine-grained visual capabilities. Based on these findings, we propose FEATHER (Fast and Effective Acceleration wiTH Ensemble cRiteria), a straightforward approach that resolves the discovered early-layer pruning issue and further enhances the preservation of relevant tokens via multistage pruning with early uniform sampling to ensure broad image coverage. With comparable computational savings, we find that FEATHER achieves more than 5x performance improvement on the vision-centric localization benchmarks compared to the original acceleration approach.",
+   "arxiv": "2412.13180",
+   "authors": [
+    "Mark Endo",
+    "Xiaohan Wang",
+    "Serena Yeung-Levy"
+   ],
+   "code": "",
+   "date": "2024-12-17",
+   "doi": "10.1109/ICCV51701.2025.02119",
+   "key": "endo2025feather",
+   "labels": {
+    "Budget Allocation": [
+     "Progressive (layer-wise)"
+    ],
+    "Pruning Stage": [
+     "Intra-LLM"
+    ],
+    "Reduction Operation": [
+     "Drop"
+    ],
+    "Scoring Signal": [
+     "Attention-based"
+    ]
+   },
+   "name": "FEATHER",
+   "provisional": [],
+   "source": "survey",
+   "title": "Feather the Throttle: Revisiting Visual Token Pruning for Vision-Language Model Acceleration",
+   "topic": "image-pruning",
+   "url": "",
+   "venue": "ICCV 2025"
+  },
+  {
+   "abstract": "Scaling the input image resolution is essential for enhancing the performance of Vision Language Models (VLMs), particularly in text-rich image understanding tasks. However, popular visual encoders such as ViTs become inefficient at high resolutions due to the large number of tokens and high encoding latency caused by stacked self-attention layers. At different operational resolutions, the vision encoder of a VLM can be optimized along two axes: reducing encoding latency and minimizing the number of visual tokens passed to the LLM, thereby lowering overall latency. Based on a comprehensive efficiency analysis of the interplay between image resolution, vision latency, token count, and LLM size, we introduce FastVLM, a model that achieves an optimized trade-off between latency, model size and accuracy. FastVLM incorporates FastViTHD, a novel hybrid vision encoder designed to output fewer tokens and significantly reduce encoding time for high-resolution images. Unlike previous methods, FastVLM achieves the optimal balance between visual token count and image resolution solely by scaling the input image, eliminating the need for additional token pruning and simplifying the model design. In the LLaVA-1.5 setup, FastVLM achieves 3.2× improvement in time-to-first-token (TTFT) while maintaining similar performance on VLM benchmarks compared to prior works. Compared to LLaVa-OneVision at the highest resolution (1152×1152), FastVLM achieves better performance on key benchmarks like SeedBench, MMMU and DocVQA, using the same 0.5B LLM, but with 85× faster TTFT and a vision encoder that is 3.4× smaller. Code and models are available at https://github.com/apple/ml-fastvlm.",
+   "arxiv": "2412.13303",
+   "authors": [
+    "Pavan Kumar Anasosalu Vasu",
+    "Fartash Faghri",
+    "Chun-Liang Li",
+    "Cem Koc",
+    "Nate True",
+    "Albert Antony",
+    "Gokul Santhanam",
+    "James Gabriel",
+    "Peter Grasch",
+    "Oncel Tuzel",
+    "Hadi Pouransari"
+   ],
+   "code": "https://github.com/apple/ml-fastvlm",
+   "date": "2024-12-17",
+   "doi": "",
+   "key": "fastvlm2025",
+   "labels": {
+    "Component (where)": [
+     "Vision encoder"
+    ]
+   },
+   "name": "FastVLM",
+   "provisional": [],
+   "source": "survey",
+   "title": "FastVLM: Efficient Vision Encoding for Vision Language Models",
+   "topic": "compact-vlm",
+   "url": "",
+   "venue": "CVPR 2025"
+  },
+  {
+   "abstract": "Vision-Language Models (VLMs) and Multi-Modal Language models (MMLMs) have become prominent in autonomous driving research, as these models can provide interpretable textual reasoning and responses for end-to-end autonomous driving safety tasks using traffic scene images and other data modalities. However, current approaches to these systems use expensive large language model (LLM) backbones and image encoders, making such systems unsuitable for real-time autonomous driving systems where tight memory constraints exist and fast inference time is necessary. To address these previous issues, we develop EM-VLM4AD, an efficient, lightweight, multi-frame vision language model which performs Visual Question Answering for autonomous driving. In comparison to previous approaches, EM-VLM4AD requires at least 10 times less memory and floating point operations, while also achieving higher CIDEr and ROUGE-L scores than the existing baseline on the DriveLM dataset. EM-VLM4AD also exhibits the ability to extract relevant information from traffic views related to prompts and can answer questions for various autonomous driving subtasks. We release our code to train and evaluate our model at https://github.com/akshaygopalkr/EM-VLM4AD.",
+   "arxiv": "2403.19838",
+   "authors": [
+    "Akshay Gopalkrishnan",
+    "Ross Greer",
+    "Mohan Trivedi"
+   ],
+   "code": "https://github.com/akshaygopalkr/EM-VLM4AD",
+   "date": "2024-03-28",
+   "doi": "",
+   "key": "gopalkrishnan2024multi",
+   "labels": {},
+   "name": "EM-VLM4AD",
+   "provisional": [],
+   "source": "survey",
+   "title": "Multi-Frame, Lightweight & Efficient Vision-Language Models for Question Answering in Autonomous Driving",
+   "topic": "compact-vlm",
+   "url": "",
+   "venue": "CVPR 2024 Workshop"
+  },
+  {
+   "abstract": "",
+   "arxiv": "",
+   "authors": [
+    "Kai Huang",
+    "Hao Zou",
+    "Ye Xi",
+    "BoChen Wang",
+    "Zhen Xie",
+    "Liang Yu"
+   ],
+   "code": "",
+   "date": "2024",
+   "doi": "",
+   "key": "huang2024ivtp",
+   "labels": {
+    "Pruning Stage": [
+     "Multi-stage"
+    ],
+    "Query Conditioning": [
+     "Hybrid (agnostic + query-guided)"
+    ]
+   },
+   "name": "IVTP",
+   "provisional": [],
+   "source": "survey",
+   "title": "Ivtp: Instruction-guided visual token pruning for large vision-language models",
+   "topic": "image-pruning",
+   "url": "",
+   "venue": "ECCV 2024"
+  },
+  {
+   "abstract": "The computational demands of Vision Transformers (ViTs) and Vision-Language Models (VLMs) remain a significant challenge due to the quadratic complexity of self-attention. While token pruning offers a promising solution, existing methods often introduce training overhead or fail to adapt dynamically across layers. We present SAINT, a training-free token pruning framework that leverages token similarity and a graph-based formulation to dynamically optimize pruning rates and redundancy thresholds. Through systematic analysis, we identify a universal three-stage token evolution process (aligner-explorer-aggregator) in transformers, enabling aggressive pruning in early stages without sacrificing critical information. For ViTs, SAINT doubles the throughput of ViT-H/14 at 224px with only 0.6% accuracy loss on ImageNet-1K, surpassing the closest competitor by 0.8%. For VLMs, we apply SAINT in three modes: ViT-only, LLM-only, and hybrid. SAINT reduces LLaVA-13B's tokens by 75%, achieving latency comparable to LLaVA-7B with less than 1% performance loss across benchmarks. Our work establishes a unified, practical framework for efficient inference in ViTs and VLMs.",
+   "arxiv": "2503.11549",
+   "authors": [
+    "Ahmadreza Jeddi",
+    "Negin Baghbanzadeh",
+    "Elham Dolatabadi",
+    "Babak Taati"
+   ],
+   "code": "",
+   "date": "2025-03-14",
+   "doi": "",
+   "key": "jeddi2025saint",
+   "labels": {},
+   "name": "SAINT",
+   "provisional": [],
+   "source": "survey",
+   "title": "Similarity-Aware Token Pruning: Your VLM but Faster",
+   "topic": "image-pruning",
+   "url": "https://arxiv.org/abs/2503.11549",
+   "venue": ""
+  },
+  {
+   "abstract": "We present LightVLA, a simple yet effective differentiable token pruning framework for vision-language-action (VLA) models. While VLA models have shown impressive capability in executing real-world robotic tasks, their deployment on resource-constrained platforms is often bottlenecked by the heavy attention-based computation over large sets of visual tokens. LightVLA addresses this challenge through adaptive, performance-driven pruning of visual tokens: It generates dynamic queries to evaluate visual token importance, and adopts Gumbel softmax to enable differentiable token selection. Through fine-tuning, LightVLA learns to preserve the most informative visual tokens while pruning tokens which do not contribute to task execution, thereby improving efficiency and performance simultaneously. Notably, LightVLA requires no heuristic magic numbers and introduces no additional trainable parameters, making it compatible with modern inference frameworks. Experimental results demonstrate that LightVLA outperforms different VLA models and existing token pruning methods across diverse tasks on the LIBERO benchmark, achieving higher success rates with substantially reduced computational overhead. Specifically, LightVLA reduces FLOPs and latency by 59.1% and 38.2% respectively, with a 2.6% improvement in task success rate. Meanwhile, we also investigate the learnable query-based token pruning method LightVLA* with additional trainable parameters, which also achieves satisfactory performance. Our work reveals that as VLA pursues optimal performance, LightVLA spontaneously learns to prune tokens from a performance-driven perspective. To the best of our knowledge, LightVLA is the first work to apply adaptive visual token pruning to VLA tasks with the collateral goals of efficiency and performance, marking a significant step toward more efficient, powerful and practical real-time robotic systems.",
+   "arxiv": "2509.12594",
+   "authors": [
+    "Titong Jiang",
+    "Xuefeng Jiang",
+    "Yuan Ma",
+    "Xin Wen",
+    "Bailin Li",
+    "Kun Zhan",
+    "Peng Jia",
+    "Yahui Liu",
+    "Sheng Sun",
+    "Xianpeng Lang"
+   ],
+   "code": "",
+   "date": "2025-09-16",
+   "doi": "",
+   "key": "jiang2025lightvla",
+   "labels": {
+    "Lifecycle (when)": [
+     "Training-time (distillation, QAT, learned pruning)"
+    ]
+   },
+   "name": "LightVLA",
+   "provisional": [
+    "Lifecycle (when)"
+   ],
+   "source": "survey",
+   "title": "The Better You Learn, The Smarter You Prune: Towards Efficient Vision-language-action Models via Differentiable Token Pruning",
+   "topic": "vla-pruning",
+   "url": "",
+   "venue": ""
+  },
+  {
+   "abstract": "Large policies pretrained on a combination of Internet-scale vision-language data and diverse robot demonstrations have the potential to change how we teach robots new skills: rather than training new behaviors from scratch, we can fine-tune such vision-language-action (VLA) models to obtain robust, generalizable policies for visuomotor control. Yet, widespread adoption of VLAs for robotics has been challenging as 1) existing VLAs are largely closed and inaccessible to the public, and 2) prior work fails to explore methods for efficiently fine-tuning VLAs for new tasks, a key component for adoption. Addressing these challenges, we introduce OpenVLA, a 7B-parameter open-source VLA trained on a diverse collection of 970k real-world robot demonstrations. OpenVLA builds on a Llama 2 language model combined with a visual encoder that fuses pretrained features from DINOv2 and SigLIP. As a product of the added data diversity and new model components, OpenVLA demonstrates strong results for generalist manipulation, outperforming closed models such as RT-2-X (55B) by 16.5% in absolute task success rate across 29 tasks and multiple robot embodiments, with 7x fewer parameters. We further show that we can effectively fine-tune OpenVLA for new settings, with especially strong generalization results in multi-task environments involving multiple objects and strong language grounding abilities, and outperform expressive from-scratch imitation learning methods such as Diffusion Policy by 20.4%. We also explore compute efficiency; as a separate contribution, we show that OpenVLA can be fine-tuned on consumer GPUs via modern low-rank adaptation methods and served efficiently via quantization without a hit to downstream success rate. Finally, we release model checkpoints, fine-tuning notebooks, and our PyTorch codebase with built-in support for training VLAs at scale on Open X-Embodiment datasets.",
+   "arxiv": "2406.09246",
+   "authors": [
+    "Moo Jin Kim",
+    "Karl Pertsch",
+    "Siddharth Karamcheti",
+    "Ted Xiao",
+    "Ashwin Balakrishna",
+    "Suraj Nair",
+    "Rafael Rafailov",
+    "Ethan Foster",
+    "Grace Lam",
+    "Pannag Sanketi",
+    "Quan Vuong",
+    "Thomas Kollar",
+    "Benjamin Burchfiel",
+    "Russ Tedrake",
+    "Dorsa Sadigh",
+    "Sergey Levine",
+    "Percy Liang",
+    "Chelsea Finn"
+   ],
+   "code": "",
+   "date": "2024-06-13",
+   "doi": "",
+   "key": "kim2024openvla",
+   "labels": {
+    "Component (where)": [
+     "Action head (VLA only)"
+    ],
+    "VLA Coupling and Execution": [
+     "Monolithic single stream"
+    ]
+   },
+   "name": "OpenVLA",
+   "provisional": [],
+   "source": "survey",
+   "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+   "topic": "compact-vla",
+   "url": "",
+   "venue": ""
+  },
+  {
+   "abstract": "Recent vision-language-action models (VLAs) build upon pretrained vision-language models and leverage diverse robot datasets to demonstrate strong task execution, language following ability, and semantic generalization. Despite these successes, VLAs struggle with novel robot setups and require fine-tuning to achieve good performance, yet how to most effectively fine-tune them is unclear given many possible strategies. In this work, we study key VLA adaptation design choices such as different action decoding schemes, action representations, and learning objectives for fine-tuning, using OpenVLA as our representative base model. Our empirical analysis informs an Optimized Fine-Tuning (OFT) recipe that integrates parallel decoding, action chunking, a continuous action representation, and a simple L1 regression-based learning objective to altogether improve inference efficiency, policy performance, and flexibility in the model's input-output specifications. We propose OpenVLA-OFT, an instantiation of this recipe, which sets a new state of the art on the LIBERO simulation benchmark, significantly boosting OpenVLA's average success rate across four task suites from 76.5% to 97.1% while increasing action generation throughput by 26×. In real-world evaluations, our fine-tuning recipe enables OpenVLA to successfully execute dexterous, high-frequency control tasks on a bimanual ALOHA robot and outperform other VLAs (π_0 and RDT-1B) fine-tuned using their default recipes, as well as strong imitation learning policies trained from scratch (Diffusion Policy and ACT) by up to 15% (absolute) in average success rate. We release code for OFT and pretrained model checkpoints at https://openvla-oft.github.io/.",
+   "arxiv": "2502.19645",
+   "authors": [
+    "Moo Jin Kim",
+    "Chelsea Finn",
+    "Percy Liang"
+   ],
+   "code": "",
+   "date": "2025-02-27",
+   "doi": "",
+   "key": "kim2025openvlaoft",
+   "labels": {
+    "Component (where)": [
+     "Action head (VLA only)"
+    ]
+   },
+   "name": "OpenVLA-OFT",
+   "provisional": [
+    "Component (where)"
+   ],
+   "source": "survey",
+   "title": "Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success",
+   "topic": "compact-vla",
+   "url": "",
+   "venue": "RSS"
+  },
+  {
+   "abstract": "Large vision-language models (LVLMs) have recently been extended to handle multiple input images, but this extension dramatically increases the visual token budget, making visual-token pruning not merely an efficiency option but a practical necessity. Existing visual-token pruning methods, primarily designed for the single-image setting, rely on attention-derived saliency signals to estimate per-token importance. However, this attention-centric design transfers poorly to the multi-image regime: it causes substantial performance degradation on multi-image benchmarks, suffers from strong positional bias, and loses discriminative attention signals as the number of input images increases. To test whether attention-selected tokens are truly important for multi-image reasoning, we conduct two complementary causal probes Leave-One-In and Leave-One-Deletion, which measure token importance by restoring individual tokens to a zeroed visual sequence or removing them from the full sequence. Attention-based pruners provide only marginal gains over random selection, showing that attention is a weak proxy for visual-token importance in multi-image reasoning. Motivated by this gap, we propose Relation and Information Aware Pruning (RI-Prune), a training-free, attention-free pre-decoder selector for multi-image visual token pruning. RI-Prune scores each visual token using a z-normalized combination of three signals computed from projector outputs: query relevance, cross-image correspondence with compact per-image prototypes, and intra image representativeness. By integrating these signals, RI-Prune performs balanced per-image Top-K selection to preserve information across input images. Across multiple multi-image benchmarks and three LVLM backbones, RI-Prune achieves a stronger trade-off between token reduction and task performance than prior pruning methods, particularly under aggressive token budgets.",
+   "arxiv": "2611.06047",
+   "authors": [
+    "Dongjin Lee",
+    "Eunju Lee",
+    "Jinhee Jang",
+    "Yoonji Lee",
+    "Youngbin Kim"
+   ],
+   "code": "",
+   "date": "2026-11-04",
+   "doi": "",
+   "key": "lee2026riprune",
+   "labels": {
+    "Input Scope": [
+     "Multi-image"
+    ],
+    "Query Conditioning": [
+     "Query-aware"
+    ]
+   },
+   "name": "RI-Prune",
+   "provisional": [
+    "Query Conditioning",
+    "Input Scope"
+   ],
+   "source": "survey",
+   "title": "RI-Prune: Relation and Information Aware Visual Token Pruning for Multi-Image Vision-Language Models",
+   "topic": "image-pruning",
+   "url": "",
+   "venue": ""
+  },
+  {
+   "abstract": "Despite their remarkable performance, Vision Language Models (VLMs) incur substantial computational overhead due to the large number of visual tokens. While diversity maximization has become a dominant strategy for token reduction, existing methods rely on cosine-based normalized similarity that discards magnitude information, failing to faithfully approximate the original feature representation and leading to suboptimal performance, particularly on compositional multi-skill reasoning tasks. In this paper, we introduce SPARE, a subspace reconstruction method that reformulates token pruning as a column subset selection problem and explicitly minimizes reconstruction error. By iteratively selecting tokens with large projection residuals, SPARE performs reconstruction-driven pruning beyond angular diversity. Moreover, we reveal a counterintuitive anti-relevance phenomenon: tokens with lower image-text relevance score can better preserve contextual information. Based on this finding, we incorporate anti-relevance into SPARE as an additional selection criterion to promote context-aware token selection. Extensive experiments across multiple VLMs and benchmarks demonstrate that SPARE consistently achieves state-of-the-art performance, with strong gains on compositional tasks. When applied to LLaVA, SPARE removes up to 94% of visual tokens while retaining 95% of the baseline performance, all in a fully training-free manner.",
+   "arxiv": "2606.18681",
+   "authors": [
+    "Jaeyeon Lee",
+    "Shunjie Wen",
+    "Dong-Wan Choi"
+   ],
+   "code": "",
+   "date": "2026-06-17",
+   "doi": "",
+   "key": "lee2026spare",
+   "labels": {
+    "Pruning Stage": [
+     "Vision encoder"
+    ],
+    "Scoring Signal": [
+     "Spectral / subspace"
+    ],
+    "Selection Objective": [
+     "Subspace / reconstruction-based"
+    ]
+   },
+   "name": "SPARE",
+   "provisional": [
+    "Pruning Stage",
+    "Selection Objective",
+    "Scoring Signal"
+   ],
+   "source": "survey",
+   "title": "Moving Beyond Diversity: Visual Token Pruning as Subspace Reconstruction for Efficient VLMs",
+   "topic": "image-pruning",
+   "url": "",
+   "venue": ""
+  },
+  {
+   "abstract": "The cost of vision-and-language pre-training has become increasingly prohibitive due to end-to-end training of large-scale models. This paper proposes BLIP-2, a generic and efficient pre-training strategy that bootstraps vision-language pre-training from off-the-shelf frozen pre-trained image encoders and frozen large language models. BLIP-2 bridges the modality gap with a lightweight Querying Transformer, which is pre-trained in two stages. The first stage bootstraps vision-language representation learning from a frozen image encoder. The second stage bootstraps vision-to-language generative learning from a frozen language model. BLIP-2 achieves state-of-the-art performance on various vision-language tasks, despite having significantly fewer trainable parameters than existing methods. For example, our model outperforms Flamingo80B by 8.7% on zero-shot VQAv2 with 54x fewer trainable parameters. We also demonstrate the model's emerging capabilities of zero-shot image-to-text generation that can follow natural language instructions.",
+   "arxiv": "2301.12597",
+   "authors": [
+    "Junnan Li",
+    "Dongxu Li",
+    "Silvio Savarese",
+    "Steven Hoi"
+   ],
+   "code": "",
+   "date": "2023-01-30",
+   "doi": "",
+   "key": "li2023blip2",
+   "labels": {
+    "Component (where)": [
+     "Connector and visual token budget"
+    ]
+   },
+   "name": "Q-Former",
+   "provisional": [],
+   "source": "survey",
+   "title": "BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models",
+   "topic": "token-compression",
+   "url": "https://arxiv.org/abs/2301.12597",
+   "venue": "ICML 2023"
+  },
+  {
+   "abstract": "The advancement of large Vision-Language-Action (VLA) models has significantly improved robotic manipulation in terms of language-guided task execution and generalization to unseen scenarios. While existing VLAs adapted from pretrained large Vision-Language-Models (VLM) have demonstrated promising generalizability, their task performance is still unsatisfactory as indicated by the low tasks success rates in different environments. In this paper, we present a new advanced VLA architecture derived from VLM. Unlike previous works that directly repurpose VLM for action prediction by simple action quantization, we propose a omponentized VLA architecture that has a specialized action module conditioned on VLM output. We systematically study the design of the action module and demonstrates the strong performance enhancement with diffusion action transformers for action sequence modeling, as well as their favorable scaling behaviors. We also conduct comprehensive experiments and ablation studies to evaluate the efficacy of our models with varied designs. The evaluation on 5 robot embodiments in simulation and real work shows that our model not only significantly surpasses existing VLAs in task performance and but also exhibits remarkable adaptation to new robots and generalization to unseen objects and backgrounds. It exceeds the average success rates of OpenVLA which has similar model size (7B) with ours by over 35% in simulated evaluation and 55% in real robot experiments. It also outperforms the large RT-2-X model (55B) by 18% absolute success rates in simulation. Code and models can be found on our project page (https://cogact.github.io/).",
+   "arxiv": "2411.19650",
+   "authors": [
+    "Qixiu Li",
+    "Yaobo Liang",
+    "Zeyu Wang",
+    "Lin Luo",
+    "Xi Chen",
+    "Mozheng Liao",
+    "Fangyun Wei",
+    "Yu Deng",
+    "Sicheng Xu",
+    "Yizhong Zhang",
+    "Xiaofan Wang",
+    "Bei Liu",
+    "Jianlong Fu",
+    "Jianmin Bao",
+    "Dong Chen",
+    "Yuanchun Shi",
+    "Jiaolong Yang",
+    "Baining Guo"
+   ],
+   "code": "",
+   "date": "2024-11-29",
+   "doi": "",
+   "key": "li2024cogact",
+   "labels": {
+    "Component (where)": [
+     "Action head (VLA only)"
+    ],
+    "VLA Coupling and Execution": [
+     "VLM backbone + action expert"
+    ]
+   },
+   "name": "CogACT",
+   "provisional": [],
+   "source": "survey",
+   "title": "CogACT: A Foundational Vision-Language-Action Model for Synergizing Cognition and Action in Robotic Manipulation",
+   "topic": "compact-vla",
+   "url": "",
+   "venue": ""
+  },
+  {
+   "abstract": "Large Vision-Language Models (LVLMs) typically require processing hundreds to thousands of visual tokens, leading to substantial inference overhead. Existing visual token pruning methods either operate before the LLM using text-agnostic heuristics or prune inside the LLM at the cost of efficiency and noisy cross-modal attention. To address these limitations, we propose CRISP, a pre-LLM yet text-driven visual token pruning framework that preserves both instruction-relevant evidence and essential scene context. CRISP works in a two-stage pipeline: Stage 1 first identifies text-aligned visual tokens, and Stage 2 enhances contextual completeness through semantic diversity. Extensive experiments on LLaVA-1.5 and LLaVA-NeXT demonstrate that CRISP achieves superior performance retention under aggressive pruning ratios, maintaining up to 99.5% accuracy while reducing inference cost and latency by more than 2 times. CRISP serves as a practical solution for efficient LVLM inference, especially in resource-constrained scenarios.",
+   "arxiv": "2607.16326",
+   "authors": [
+    "Xu Li",
+    "Yi Zheng",
+    "Mengyang Zhao",
+    "Yuxuan Liang",
+    "Zhe Liu",
+    "Rui Zhu",
+    "Xiaolei Chen",
+    "Wei Zhou",
+    "Baoquan Zhao",
+    "Juncen Guo"
+   ],
+   "code": "",
+   "date": "2026-07-15",
+   "doi": "",
+   "key": "li2026crisp",
+   "labels": {
+    "Pruning Stage": [
+     "Projector / Pre-LLM"
+    ],
+    "Query Conditioning": [
+     "Query-aware"
+    ]
+   },
+   "name": "CRISP",
+   "provisional": [],
+   "source": "survey",
+   "title": "CRISP: Pre-LLM Yet Text-Driven Visual Token Pruning for Efficient LVLM Inference",
+   "topic": "image-pruning",
+   "url": "",
+   "venue": "ICME 2026"
+  },
+  {
+   "abstract": "Large Vision-Language Models (LVLMs) rely on dense visual tokens to capture fine-grained visual information, but processing all these tokens incurs substantial computational and memory overhead during inference. To address this issue, we propose ResPrune, a training-free visual token pruning framework that enables efficient LVLM inference by selecting a compact yet informative subset of visual tokens. ResPrune formulates visual token pruning as a subspace reconstruction problem and employs a greedy subspace expansion strategy guided by residual energy, allowing it to preserve the geometric structure of the original visual token space. To further incorporate cross modal alignment, the selection process is conditioned on textual relevance, encouraging the retention of tokens that are both informative and instruction-relevant. The proposed method is lightweight and model-agnostic, and can be seamlessly integrated into existing LVLM pipelines without retraining or architectural modifications. Extensive experiments on multiple LVLM backbones, including LLaVA-1.5, LLaVA-NeXT, and Qwen2.5-VL, demonstrate that ResPrune consistently outperforms existing pruning approaches across a wide range of benchmarks, while achieving effective reductions in computation, memory consumption, and inference latency.",
+   "arxiv": "2603.21105",
+   "authors": [
+    "Xu Li",
+    "Yi Zheng",
+    "Yuxuan Liang",
+    "Zhe Liu",
+    "Xiaolei Chen",
+    "Haotian Chen",
+    "Rui Zhu",
+    "Xiangyang Xue"
+   ],
+   "code": "",
+   "date": "2026-03-22",
+   "doi": "10.1109/TCSVT.2026.3738719",
+   "key": "li2026resprune",
+   "labels": {
+    "Pruning Stage": [
+     "Projector / Pre-LLM"
+    ],
+    "Query Conditioning": [
+     "Query-aware"
+    ],
+    "Scoring Signal": [
+     "Spectral / subspace"
+    ],
+    "Selection Objective": [
+     "Subspace / reconstruction-based"
+    ]
+   },
+   "name": "ResPrune",
+   "provisional": [],
+   "source": "survey",
+   "title": "ResPrune: Text-Conditioned Subspace Reconstruction for Visual Token Pruning in Large Vision-Language Models",
+   "topic": "image-pruning",
+   "url": "",
+   "venue": "IEEE TCSVT 2026"
+  },
+  {
+   "abstract": "Vision-Language-Action (VLA) models have emerged as a powerful framework that unifies perception, language, and control, enabling robots to perform diverse tasks through multimodal understanding. However, current VLA models typically contain massive parameters and rely heavily on large-scale robot data pretraining, leading to high computational costs during training, as well as limited deployability for real-time inference. Moreover, most training paradigms often degrade the perceptual representations of the vision-language backbone, resulting in overfitting and poor generalization to downstream tasks. In this work, we present Evo-1, a lightweight VLA model that reduces computation and improves deployment efficiency, while maintaining strong performance without pretraining on robot data. Evo-1 builds on a native multimodal Vision-Language model (VLM), incorporating a novel cross-modulated diffusion transformer along with an optimized integration module, together forming an effective architecture. We further introduce a two-stage training paradigm that progressively aligns action with perception, preserving the representations of the VLM. Notably, with only 0.77 billion parameters, Evo-1 achieves state-of-the-art results on the Meta-World and RoboTwin suite, surpassing the previous best models by 12.4% and 6.9%, respectively, and also attains a competitive result of 94.8% on LIBERO. In real-world evaluations, Evo-1 attains a 78% success rate with high inference frequency and low memory overhead, outperforming all baseline methods. We release code, data, and model weights to facilitate future research on lightweight and efficient VLA models.",
+   "arxiv": "2511.04555",
+   "authors": [
+    "Tao Lin",
+    "Yilei Zhong",
+    "Yuxin Du",
+    "Jingjing Zhang",
+    "Jiting Liu",
+    "Yinxinyu Chen",
+    "Encheng Gu",
+    "Ziyan Liu",
+    "Hongyi Cai",
+    "Yanwen Zou",
+    "Lixing Zou",
+    "Zhaoye Zhou",
+    "Gen Li",
+    "Bo Zhao"
+   ],
+   "code": "https://github.com/MINT-SJTU/Evo-1",
+   "date": "2025-11-06",
+   "doi": "",
+   "key": "lin2025evo",
+   "labels": {
+    "Lifecycle (when)": [
+     "Design-time (native or assembled)"
+    ],
+    "Scale": [
+     "Sub-1B"
+    ]
+   },
+   "name": "Evo-1",
+   "provisional": [
+    "Lifecycle (when)",
+    "Scale"
+   ],
+   "source": "survey",
+   "title": "Evo-1: Lightweight Vision-Language-Action Model with Preserved Semantic Alignment",
+   "topic": "compact-vla",
+   "url": "",
+   "venue": ""
+  },
+  {
+   "abstract": "Multimodal large language models (MLLMs) demand considerable computations for inference due to the extensive parameters and the additional input tokens needed for visual information representation. Herein, we introduce Visual Tokens Withdrawal (VTW), a plug-and-play module to boost MLLMs for rapid inference. Our approach is inspired by two intriguing phenomena we have observed: (1) the attention sink phenomenon that is prevalent in LLMs also persists in MLLMs, suggesting that initial tokens and nearest tokens receive the majority of attention, while middle vision tokens garner minimal attention in deep layers; (2) the presence of information migration, which implies that visual information is transferred to subsequent text tokens within the first few layers of MLLMs. As per our findings, we conclude that vision tokens are unnecessary in the deep layers of MLLMs. Thus, we strategically withdraw them at a certain layer, enabling only text tokens to engage in subsequent layers. To pinpoint the ideal layer for VTW, we initially analyze a limited set of tiny datasets and choose the first layer that meets the Kullback-Leibler divergence criterion. Our VTW approach can cut computational overhead by over 40% across diverse multimodal tasks while maintaining performance.",
+   "arxiv": "2405.05803",
+   "authors": [
+    "Zhihang Lin",
+    "Mingbao Lin",
+    "Luxi Lin",
+    "Rongrong Ji"
+   ],
+   "code": "",
+   "date": "2024-05-09",
+   "doi": "",
+   "key": "lin2025vtw",
+   "labels": {
+    "Pruning Stage": [
+     "Intra-LLM"
+    ]
+   },
+   "name": "VTW",
+   "provisional": [],
+   "source": "survey",
+   "title": "Boosting Multimodal Large Language Models with Visual Tokens Withdrawal for Rapid Inference",
+   "topic": "image-pruning",
+   "url": "",
+   "venue": "AAAI 2025"
+  },
+  {
+   "abstract": "Large multimodal models (LMM) have recently shown encouraging progress with visual instruction tuning. In this note, we show that the fully-connected vision-language cross-modal connector in LLaVA is surprisingly powerful and data-efficient. With simple modifications to LLaVA, namely, using CLIP-ViT-L-336px with an MLP projection and adding academic-task-oriented VQA data with simple response formatting prompts, we establish stronger baselines that achieve state-of-the-art across 11 benchmarks. Our final 13B checkpoint uses merely 1.2M publicly available data, and finishes full training in 1 day on a single 8-A100 node. We hope this can make state-of-the-art LMM research more accessible. Code and model will be publicly available.",
+   "arxiv": "2310.03744",
+   "authors": [
+    "Haotian Liu",
+    "Chunyuan Li",
+    "Yuheng Li",
+    "Yong Jae Lee"
+   ],
+   "code": "",
+   "date": "2023-10-05",
+   "doi": "",
+   "key": "liu2024improved",
+   "labels": {
+    "Scale": [
+     "3--8B (borderline)"
+    ]
+   },
+   "name": "LLaVA-1.5",
+   "provisional": [],
+   "source": "survey",
+   "title": "Improved Baselines with Visual Instruction Tuning",
+   "topic": "compact-vlm",
+   "url": "",
+   "venue": "CVPR 2024"
+  },
+  {
+   "abstract": "The vision tokens in multimodal large language models usually exhibit significant spatial and temporal redundancy and take up most of the input tokens, which harms their inference efficiency. To solve this problem, some recent works were introduced to drop the unimportant tokens during inference where the importance of each token is decided only by the information in either the vision encoding stage or the prefilling stage. In this paper, we propose Multi-stage Token Dropping (MustDrop) to measure the importance of each token from the whole lifecycle, including the vision encoding stage, prefilling stage, and decoding stage. Concretely, in the visual encoding stage, MustDrop merges spatially adjacent tokens with high similarity, and establishes a key token set to retain the most vision-critical tokens, preventing them from being discarded in later stages. In the prefilling stage, MustDrop further compresses vision tokens by the guidance of text semantics, with a dual-attention filtering strategy. In the decoding stage, an output-aware cache policy is proposed to further reduce the size of the KV cache. By leveraging tailored strategies in the multi-stage process, MustDrop can more precisely recognize the important and redundant tokens, thus achieving an optimal balance between performance and efficiency. For instance, MustDrop reduces about 88.5% FLOPs on LLaVA with a compression ratio of 92.2% while maintaining comparable accuracy. Our codes are available at https://github.com/liuting20/MustDrop.",
+   "arxiv": "2411.10803",
+   "authors": [
+    "Ting Liu",
+    "Liangtao Shi",
+    "Richang Hong",
+    "Yue Hu",
+    "Quanjun Yin",
+    "Linfeng Zhang"
+   ],
+   "code": "https://github.com/liuting20/MustDrop",
+   "date": "2024-11-16",
+   "doi": "",
+   "key": "liu2024mustdrop",
+   "labels": {
+    "Pruning Stage": [
+     "Multi-stage"
+    ]
+   },
+   "name": "MustDrop",
+   "provisional": [],
+   "source": "survey",
+   "title": "Multi-Stage Vision Token Dropping: Towards Efficient Multimodal Large Language Model",
+   "topic": "image-pruning",
+   "url": "",
+   "venue": ""
+  },
+  {
+   "abstract": "A fundamental objective in robot manipulation is to enable models to comprehend visual scenes and execute actions. Although existing Vision-Language-Action (VLA) models for robots can handle a range of basic tasks, they still face challenges in two areas: (1) insufficient reasoning ability to tackle complex tasks, and (2) high computational costs for VLA model fine-tuning and inference. The recently proposed state space model (SSM) known as Mamba demonstrates promising capabilities in non-trivial sequence modeling with linear inference complexity. Inspired by this, we introduce RoboMamba, an end-to-end robotic VLA model that leverages Mamba to deliver both robotic reasoning and action capabilities, while maintaining efficient fine-tuning and inference. Specifically, we first integrate the vision encoder with Mamba, aligning visual tokens with language embedding through co-training, empowering our model with visual common sense and robotic-related reasoning. To further equip RoboMamba with SE(3) pose prediction abilities, we explore an efficient fine-tuning strategy with a simple policy head. We find that once RoboMamba possesses sufficient reasoning capability, it can acquire manipulation skills with minimal fine-tuning parameters (0.1% of the model) and time. In experiments, RoboMamba demonstrates outstanding reasoning capabilities on general and robotic evaluation benchmarks. Meanwhile, our model showcases impressive pose prediction results in both simulation and real-world experiments, achieving inference speeds 3 times faster than existing VLA models. Our project web page: https://sites.google.com/view/robomamba-web",
+   "arxiv": "2406.04339",
+   "authors": [
+    "Jiaming Liu",
+    "Mengzhen Liu",
+    "Zhenyu Wang",
+    "Pengju An",
+    "Xiaoqi Li",
+    "Kaichen Zhou",
+    "Senqiao Yang",
+    "Renrui Zhang",
+    "Yandong Guo",
+    "Shanghang Zhang"
+   ],
+   "code": "",
+   "date": "2024-06-06",
+   "doi": "",
+   "key": "liu2024robomamba",
+   "labels": {
+    "Component (where)": [
+     "Language backbone"
+    ]
+   },
+   "name": "RoboMamba",
+   "provisional": [
+    "Component (where)"
+   ],
+   "source": "survey",
+   "title": "RoboMamba: Efficient Vision-Language-Action Model for Robotic Reasoning and Manipulation",
+   "topic": "compact-vla",
+   "url": "",
+   "venue": "NeurIPS 2024"
+  },
+  {
+   "abstract": "Vision-Language Models (VLMs) encode images and videos into abundant tokens, which contain substantial redundancy and computation cost. While visual token pruning mitigates the issue, most existing methods lack insight into the intrinsic property of the vision encoder itself. In this work, we dive into the vision encoder and prove that the middle layers pay more attention to the main objects of the image qualitatively and quantitatively, while the deep layers to tokens with rich global information. Utilizing this Hierarchical attention pattern, we propose HiPrune, a training-free and model-agnostic token Pruning method. HiPrune identifies three types of visual tokens according to their attention in different phases of the vision encoder, which preserves different levels of information. By coupling with the similarity of text tokens, we propose a prompt-aware variance, HiPrune++, which further improves instruction following performance under a very low token budget. Extensive experiments across four representative VLMs show that HiPrune achieves up to 99.3% of task accuracy with only 1/3 of the tokens, while reducing inference FLOPs by 58.7%. HiPrune++ maintains up to 99.7% accuracy with 2/9 tokens, highlighting robustness under high-resolution. Our code is available at https://github.com/Danielement321/HiPrune.",
+   "arxiv": "2508.00553",
+   "authors": [
+    "Jizhihui Liu",
+    "Feiyi Du",
+    "Guangdao Zhu",
+    "Niu Lian",
+    "Jun Li",
+    "Bin Chen",
+    "Weili Guan",
+    "Yaowei Wang"
+   ],
+   "code": "https://github.com/Danielement321/HiPrune",
+   "date": "2025-08-01",
+   "doi": "",
+   "key": "liu2025hiprune",
+   "labels": {
+    "Pruning Stage": [
+     "Vision encoder"
+    ],
+    "Query Conditioning": [
+     "Query-agnostic"
+    ],
+    "Reduction Operation": [
+     "Drop"
+    ],
+    "Scoring Signal": [
+     "Attention-based"
+    ],
+    "Selection Objective": [
+     "Importance-based"
+    ]
+   },
+   "name": "HiPrune",
+   "provisional": [],
+   "source": "survey",
+   "title": "HiPrune: Training-Free Visual Token Pruning via Hierarchical Attention in Vision-Language Models",
+   "topic": "image-pruning",
+   "url": "",
+   "venue": "ACL"
+  },
+  {
+   "abstract": "Visual language models (VLMs) have made significant advances in accuracy in recent years. However, their efficiency has received much less attention. This paper introduces NVILA, a family of open VLMs designed to jointly optimize efficiency and accuracy. Building on top of VILA, we improve its model architecture by first scaling up the spatial and temporal resolutions, and then compressing visual tokens. This \"scale-then-compress\" approach enables NVILA to efficiently process high-resolution images and long videos. We further conduct a systematic investigation that enhances NVILA's efficiency throughout its entire lifecycle, from training and fine-tuning to deployment. NVILA matches or surpasses the accuracy of leading open and proprietary VLMs across a wide range of image and video benchmarks. At the same time, it reduces training cost by 1.9-5.1x, prefilling latency by 1.6-2.2x, and decoding latency by 1.2-2.8x. We release our code and models to facilitate reproducibility.",
+   "arxiv": "2412.04468",
+   "authors": [
+    "Zhijian Liu",
+    "Ligeng Zhu",
+    "Baifeng Shi",
+    "Zhuoyang Zhang",
+    "Yuming Lou",
+    "Shang Yang",
+    "Haocheng Xi",
+    "Shiyi Cao",
+    "Yuxian Gu",
+    "Dacheng Li",
+    "Xiuyu Li",
+    "Yunhao Fang",
+    "Yukang Chen",
+    "Cheng-Yu Hsieh",
+    "De-An Huang",
+    "An-Chieh Cheng",
+    "Vishwesh Nath",
+    "Jinyi Hu",
+    "Sifei Liu",
+    "Ranjay Krishna",
+    "Daguang Xu",
+    "Xiaolong Wang",
+    "Pavlo Molchanov",
+    "Jan Kautz",
+    "Hongxu Yin",
+    "Song Han",
+    "Yao Lu"
+   ],
+   "code": "",
+   "date": "2024-12-05",
+   "doi": "",
+   "key": "liu2025nvila",
+   "labels": {
+    "Component (where)": [
+     "Connector and visual token budget"
+    ],
+    "Scale": [
+     "3--8B (borderline)"
+    ]
+   },
+   "name": "NVILA",
+   "provisional": [],
+   "source": "survey",
+   "title": "NVILA: Efficient Frontier Visual Language Models",
+   "topic": "compact-vlm",
+   "url": "",
+   "venue": "CVPR 2025"
+  },
+  {
+   "abstract": "",
+   "arxiv": "",
+   "authors": [
+    "Ziniu Liu",
+    "Shuheng Zhou",
+    "Mingqing Liu",
+    "Hao Deng",
+    "Huijia Zhu"
+   ],
+   "code": "",
+   "date": "2026",
+   "doi": "10.18653/v1/2026.findings-acl.663",
+   "key": "liu2026crisprune",
+   "labels": {},
+   "name": "CrisPrune",
+   "provisional": [],
+   "source": "survey",
+   "title": "CrisPrune: Combining Contextual Relevance and Intrinsic Saliency for Efficient Visual Token Pruning in MLLMs",
+   "topic": "image-pruning",
+   "url": "",
+   "venue": "Findings of ACL 2026"
+  },
+  {
+   "abstract": "Large Vision-Language Models (VLMs) deliver exceptional performance but require significant computational resources, limiting their deployment on mobile and edge devices. Smaller VLMs typically mirror design choices of larger models, such as extensive image tokenization, leading to inefficient GPU memory usage and constrained practicality for on-device applications. We introduce SmolVLM, a series of compact multimodal models specifically engineered for resource-efficient inference. We systematically explore architectural configurations, tokenization strategies, and data curation optimized for low computational overhead. Through this, we identify key design choices that yield substantial performance gains on image and video tasks with minimal memory footprints. Our smallest model, SmolVLM-256M, uses less than 1GB GPU memory during inference and outperforms the 300-times larger Idefics-80B model, despite an 18-month development gap. Our largest model, at 2.2B parameters, rivals state-of-the-art VLMs consuming twice the GPU memory. SmolVLM models extend beyond static images, demonstrating robust video comprehension capabilities. Our results emphasize that strategic architectural optimizations, aggressive yet efficient tokenization, and carefully curated training data significantly enhance multimodal performance, facilitating practical, energy-efficient deployments at significantly smaller scales.",
+   "arxiv": "2504.05299",
+   "authors": [
+    "Andrés Marafioti",
+    "Orr Zohar",
+    "Miquel Farré",
+    "Merve Noyan",
+    "Elie Bakouch",
+    "Pedro Cuenca",
+    "Cyril Zakka",
+    "Loubna Ben Allal",
+    "Anton Lozhkov",
+    "Nouamane Tazi",
+    "Vaibhav Srivastav",
+    "Joshua Lochner",
+    "Hugo Larcher",
+    "Mathieu Morlon",
+    "Lewis Tunstall",
+    "Leandro von Werra",
+    "Thomas Wolf"
+   ],
+   "code": "",
+   "date": "2025-04-07",
+   "doi": "",
+   "key": "marafioti2025smolvlm",
+   "labels": {
+    "Component (where)": [
+     "Connector and visual token budget"
+    ],
+    "Lifecycle (when)": [
+     "Design-time (native or assembled)"
+    ],
+    "Scale": [
+     "Sub-1B",
+     "1--3B"
+    ]
+   },
+   "name": "SmolVLM",
+   "provisional": [],
+   "source": "survey",
+   "title": "SmolVLM: Redefining small and efficient multimodal models",
+   "topic": "compact-vlm",
+   "url": "",
+   "venue": ""
+  },
+  {
+   "abstract": "In this paper, we focus on monolithic Multimodal Large Language Models (MLLMs) that integrate visual encoding and language decoding into a single LLM. In particular, we identify that existing pre-training strategies for monolithic MLLMs often suffer from unstable optimization or catastrophic forgetting. To address this issue, our core idea is to embed a new visual parameter space into a pre-trained LLM, thereby stably learning visual knowledge from noisy data while freezing the LLM. Based on this principle, we present Mono-InternVL, a novel monolithic MLLM that seamlessly integrates a set of visual experts via a multimodal mixture-of-experts structure. Moreover, we propose an innovative pre-training strategy to maximize the visual capability of Mono-InternVL, namely Endogenous Visual Pre-training (EViP). In particular, EViP is designed as a progressive learning process for visual experts, which aims to fully exploit the visual knowledge from noisy data to high-quality data. To validate our approach, we conduct extensive experiments on 16 benchmarks. Experimental results confirm the superior performance of Mono-InternVL than existing monolithic MLLMs on 13 of 16 multimodal benchmarks, e.g., +80 points over Emu3 on OCRBench. Compared to the modular baseline, i.e., InternVL-1.5, Mono-InternVL still retains comparable multimodal performance while reducing up to 67% first token latency. Code and model are released at https://github.com/OpenGVLab/Mono-InternVL.",
+   "arxiv": "2410.08202",
+   "authors": [
+    "Gen Luo",
+    "Xue Yang",
+    "Wenhan Dou",
+    "Zhaokai Wang",
+    "Jiawen Liu",
+    "Jifeng Dai",
+    "Yu Qiao",
+    "Xizhou Zhu"
+   ],
+   "code": "https://github.com/OpenGVLab/Mono-InternVL",
+   "date": "2024-10-10",
+   "doi": "",
+   "key": "monointernvl2024",
+   "labels": {
+    "Component (where)": [
+     "Vision encoder"
+    ]
+   },
+   "name": "Mono-InternVL",
+   "provisional": [
+    "Component (where)"
+   ],
+   "source": "survey",
+   "title": "Mono-InternVL: Pushing the Boundaries of Monolithic Multimodal Large Language Models with Endogenous Visual Pre-training",
+   "topic": "compact-vlm",
+   "url": "",
+   "venue": "CVPR 2025"
+  },
+  {
+   "abstract": "Abundant visual information strengthens vision-language model (VLM) perception, yet massive visual tokens raise inference costs. Existing visual token pruning methods rely on similarity-based guidance, which exploits pairwise text-vision and vision-vision token correlations for compression. However, such methods only capture local layer-level signals and overlook the whole inference process in VLM. In this paper, we revisit VLM inference and present a new efficient guidance scheme that complements similarity-based guidance. In particular, we identify a key observation: as LLM layers deepen, text tokens continuously aggregate visual information via self-attention and progressively absorb partial visual content into textual representations. To quantify this phenomenon, we propose Cross Modal Absorption (CMA) from a geometric representation perspective to measure how much visual information is absorbed by text, revealing that more visual tokens in deeper layers can be approximately explained by the text subspace. We accordingly propose Cross Modal Residual (CMR). It projects visual tokens onto the text subspace via Tikhonov regularized least squares and exploits reconstruction residuals to quantify visual information that cannot be explained by text. Finally, based on CMR, we present SIEVE, a training-free visual token compression method that combines CMR, text-attention relevance, and residual-space diversity to retain task-relevant and complementary tokens. Experiments on diverse VLM architectures verify the effectiveness of SIEVE. For instance, on LLaVA-NeXT-7B, SIEVE keeps only 11.1% of visual tokens while preserving 97.5% of the original average performance, achieving 3.62× prefill speedup, 2.49× end-to-end speedup, and a 6.02× KV-cache reduction.",
+   "arxiv": "2608.10489",
+   "authors": [
+    "Congyang Ou",
+    "Ruike Song",
+    "Yang Zhou",
+    "Libo Sun",
+    "Haokui Zhang",
+    "Zhenbo Luo"
+   ],
+   "code": "",
+   "date": "2026-08-11",
+   "doi": "",
+   "key": "ou2026sieve",
+   "labels": {
+    "Pruning Stage": [
+     "Projector / Pre-LLM"
+    ],
+    "Query Conditioning": [
+     "Query-aware"
+    ]
+   },
+   "name": "SIEVE",
+   "provisional": [
+    "Pruning Stage",
+    "Query Conditioning"
+   ],
+   "source": "survey",
+   "title": "When Vision Becomes Text: Visual Token Pruning via Cross-Modal Residual Guidance in VLMs",
+   "topic": "image-pruning",
+   "url": "",
+   "venue": ""
+  },
+  {
+   "abstract": "Visual Language Models require substantial computational resources for inference due to the additional input tokens needed to represent visual information. However, these visual tokens often contain redundant and unimportant information, resulting in an unnecessarily high number of tokens. To address this, we introduce PACT, a method that reduces inference time and memory usage by pruning irrelevant tokens and merging visually redundant ones at an early layer of the language model. Our approach uses a novel importance metric to identify unimportant tokens without relying on attention scores, making it compatible with FlashAttention. We also propose a novel clustering algorithm, called Distance Bounded Density Peak Clustering, which efficiently clusters visual tokens while constraining the distances between elements within a cluster by a predefined threshold. We demonstrate the effectiveness of PACT through extensive experiments.",
+   "arxiv": "2504.08966",
+   "authors": [
+    "Mohamed Dhouib",
+    "Davide Buscaldi",
+    "Sonia Vanier",
+    "Aymen Shabou"
+   ],
+   "code": "",
+   "date": "2025-04-11",
+   "doi": "10.1109/CVPR52734.2025.01359",
+   "key": "pact2025",
+   "labels": {},
+   "name": "PACT",
+   "provisional": [],
+   "source": "survey",
+   "title": "PACT: Pruning and Clustering-Based Token Reduction for Faster Visual Language Models",
+   "topic": "image-pruning",
+   "url": "",
+   "venue": "CVPR 2025"
+  },
+  {
+   "abstract": "Image tokens account for much of the compute cost of vision language models (VLMs), particularly at high resolution. Prior research has sought to reduce this cost by pruning tokens deemed redundant or uninformative, primarily through training-free approaches focusing on general visual understanding tasks. In this work, we show that these approaches incur substantial accuracy losses on text-rich images, where they are outperformed by a simple finetuning strategy that pools consecutive fixed-size groups of image tokens. However, fixed pooling is fundamentally limited in that it compresses all regions uniformly, despite differences in the amount of information they might contain. We introduce VLVLM, a training-based approach that dynamically chunks image tokens using a lightweight boundary predictor. At 4x compression (i.e., using only 25% of the original image tokens), VLVLM retains 89% of the uncompressed models' performance on text-heavy visual benchmarks and outperforms both fixed pooling (87%) and training-free compression (82%), while preserving 99% performance on general tasks. Notably, the advantage persists under a more aggressive 8x compression: we obtain 85% retention compared with 81% for fixed pooling. These gains hold across VLM families, image encoders, and language model sizes (up to 14B). Further analyses show that the learned boundaries are semantically meaningful, aligning closely with text-rich regions. Code: https://github.com/skai-research/VLVLM. Website: https://yusen-peng.github.io/VLVLM-website.",
+   "arxiv": "2612.06803",
+   "authors": [
+    "Yusen Peng",
+    "Valentin Hofmann",
+    "Yuki M Asano",
+    "Sachin Kumar"
+   ],
+   "code": "https://github.com/skai-research/VLVLM",
+   "date": "2026-12-04",
+   "doi": "",
+   "key": "peng2026vlvlm",
+   "labels": {
+    "Budget Allocation": [
+     "Adaptive (input-dependent)"
+    ],
+    "Input Scope": [
+     "High-resolution / text-rich"
+    ],
+    "Pruning Stage": [
+     "Vision encoder"
+    ],
+    "Scoring Signal": [
+     "Learned predictor"
+    ]
+   },
+   "name": "VLVLM",
+   "provisional": [
+    "Pruning Stage",
+    "Scoring Signal",
+    "Budget Allocation",
+    "Input Scope"
+   ],
+   "source": "survey",
+   "title": "Learning Variable Length Visual Tokens for Efficient Vision Language Models",
+   "topic": "token-compression",
+   "url": "",
+   "venue": ""
+  },
+  {
+   "abstract": "Vision Language Model (VLM) development has largely relied on scaling model size, which hinders deployment on compute-constrained mobile and edge devices such as smartphones and robots. In this work, we explore the performance limits of compact (e.g., 2B and 8B) VLMs. We challenge the prevailing practice that state-of-the-art VLMs must rely on vision encoders initialized via massive contrastive pretraining (e.g., CLIP/SigLIP). We identify an objective mismatch: contrastive learning, optimized for discrimination, enforces coarse and category-level invariances that suppress fine-grained visual cues needed for dense captioning and complex VLM reasoning. To address this issue, we present Penguin-VL, whose vision encoder is initialized from a text-only LLM. Our experiments reveal that Penguin-Encoder serves as a superior alternative to traditional contrastive pretraining, unlocking a higher degree of visual fidelity and data efficiency for multimodal understanding. Across various image and video benchmarks, Penguin-VL achieves performance comparable to leading VLMs (e.g., Qwen3-VL) in mathematical reasoning and surpasses them in tasks such as document understanding, visual knowledge, and multi-perspective video understanding. Notably, these gains are achieved with a lightweight architecture, demonstrating that improved visual representation rather than model scaling is the primary driver of performance. Our ablations show that Penguin-Encoder consistently outperforms contrastive-pretrained encoders, preserving fine-grained spatial and temporal cues that are critical for dense perception and complex reasoning. This makes it a strong drop-in alternative for compute-efficient VLMs and enables high performance in resource-constrained settings. Code: https://github.com/tencent-ailab/Penguin-VL",
+   "arxiv": "2603.06569",
+   "authors": [
+    "Boqiang Zhang",
+    "Lei Ke",
+    "Ruihan Yang",
+    "Qi Gao",
+    "Tianyuan Qu",
+    "Rossell Chen",
+    "Dong Yu",
+    "Leoweiliang"
+   ],
+   "code": "https://github.com/tencent-ailab/Penguin-VL",
+   "date": "2026-03-06",
+   "doi": "",
+   "key": "penguinvl2026",
+   "labels": {
+    "Component (where)": [
+     "Vision encoder"
+    ]
+   },
+   "name": "Penguin-VL",
+   "provisional": [
+    "Component (where)"
+   ],
+   "source": "survey",
+   "title": "Penguin-VL: Exploring the Efficiency Limits of VLM with LLM-based Vision Encoders",
+   "topic": "compact-vlm",
+   "url": "",
+   "venue": ""
+  },
+  {
+   "abstract": "Large Multimodal Models (LMMs) have shown significant visual reasoning capabilities by connecting a visual encoder and a large language model. LMMs typically take in a fixed and large amount of visual tokens, such as the penultimate layer features in the CLIP visual encoder, as the prefix content. Recent LMMs incorporate more complex visual inputs, such as high-resolution images and videos, which further increases the number of visual tokens significantly. However, due to the inherent design of the Transformer architecture, the computational costs of these models tend to increase quadratically with the number of input tokens. To tackle this problem, we explore a token reduction mechanism that identifies significant spatial redundancy among visual tokens. In response, we propose PruMerge, a novel adaptive visual token reduction strategy that significantly reduces the number of visual tokens without compromising the performance of LMMs. Specifically, to metric the importance of each token, we exploit the sparsity observed in the visual encoder, characterized by the sparse distribution of attention scores between the class token and visual tokens. This sparsity enables us to dynamically select the most crucial visual tokens to retain. Subsequently, we cluster the selected (unpruned) tokens based on their key similarity and merge them with the unpruned tokens, effectively supplementing and enhancing their informational content. Empirically, when applied to LLaVA-1.5, our approach can compress the visual tokens by 14 times on average, and achieve comparable performance across diverse visual question-answering and reasoning tasks. Code and checkpoints are at https://llava-prumerge.github.io/.",
+   "arxiv": "2403.15388",
+   "authors": [
+    "Yuzhang Shang",
+    "Mu Cai",
+    "Bingxin Xu",
+    "Yong Jae Lee",
+    "Yan Yan"
+   ],
+   "code": "",
+   "date": "2024-03-22",
+   "doi": "",
+   "key": "shang2024prumerge",
+   "labels": {
+    "Pruning Stage": [
+     "Vision encoder"
+    ],
+    "Query Conditioning": [
+     "Query-agnostic"
+    ],
+    "Reduction Operation": [
+     "Merge / compress"
+    ],
+    "Scoring Signal": [
+     "Attention-based"
+    ],
+    "Selection Objective": [
+     "Importance-based"
+    ]
+   },
+   "name": "PruMerge",
+   "provisional": [],
+   "source": "survey",
+   "title": "LLaVA-PruMerge: Adaptive Token Reduction for Efficient Large Multimodal Models",
+   "topic": "image-pruning",
+   "url": "",
+   "venue": "ICCV 2025"
+  },
+  {
+   "abstract": "Video large language models (video LLMs) excel at video comprehension but face significant computational inefficiency due to redundant video tokens. Existing token pruning methods offer solutions. However, approaches operating within the LLM (inner-LLM pruning), such as FastV, incur intrinsic computational overhead in shallow layers. In contrast, methods performing token pruning before the LLM (outer-LLM pruning) primarily address spatial redundancy within individual frames or limited temporal windows, neglecting the crucial global temporal dynamics and correlations across longer video sequences. This leads to sub-optimal spatio-temporal reduction and does not leverage video compressibility fully. Crucially, the synergistic potential and mutual influence of combining these strategies remain unexplored. To further reduce redundancy, we introduce HoliTom, a novel training-free holistic token merging framework. HoliTom employs outer-LLM pruning through global redundancy-aware temporal segmentation, followed by spatial-temporal merging to reduce visual tokens by over 90%, significantly alleviating the LLM's computational burden. Complementing this, we introduce a robust inner-LLM token similarity-based merging approach, designed for superior performance and compatibility with outer-LLM pruning. Evaluations demonstrate our method's promising efficiency-performance trade-off on LLaVA-OneVision-7B, reducing computational costs to 6.9% of FLOPs while maintaining 99.1% of the original performance. Furthermore, we achieve a 2.28x reduction in Time-To-First-Token (TTFT) and a 1.32x acceleration in decoding throughput, highlighting the practical benefits of our integrated pruning approach for efficient video LLMs inference.",
+   "arxiv": "2505.21334",
+   "authors": [
+    "Kele Shao",
+    "Keda Tao",
+    "Can Qin",
+    "Haoxuan You",
+    "Yang Sui",
+    "Huan Wang"
+   ],
+   "code": "https://github.com/cokeshao/HoliTom",
+   "date": "2025-05-27",
+   "doi": "10.52202/085713-4525",
+   "key": "shao2025holitom",
+   "labels": {
+    "Input Scope": [
+     "Video / streaming"
+    ],
+    "Reduction Operation": [
+     "Merge / compress"
+    ]
+   },
+   "name": "HoliTom",
+   "provisional": [],
+   "source": "survey",
+   "title": "HoliTom: Holistic Token Merging for Fast Video Large Language Models",
+   "topic": "video-pruning",
+   "url": "",
+   "venue": "NeurIPS 2025"
+  },
+  {
+   "abstract": "Video Large Language Models have demonstrated strong video understanding capabilities, yet their practical deployment is hindered by substantial inference costs caused by redundant video tokens. Existing pruning techniques fail to effectively exploit the spatiotemporal redundancy present in video data. To bridge this gap, we perform a systematic analysis of video redundancy from two perspectives: temporal context and visual context. Leveraging these insights, we propose Dynamic Density Pruning for Fast Video LLMs termed FastVID. Specifically, FastVID dynamically partitions videos into temporally ordered segments to preserve temporal structure and applies a density-based token pruning strategy to maintain essential spatial and temporal information. Our method significantly reduces computational overhead while maintaining temporal and visual integrity. Extensive evaluations show that FastVID achieves state-of-the-art performance across various short- and long-video benchmarks on leading Video LLMs, including LLaVA-OneVision, LLaVA-Video, Qwen2-VL, and Qwen2.5-VL. Notably, on LLaVA-OneVision-7B, FastVID effectively prunes 90.3% of video tokens, reduces FLOPs to 8.3%, and accelerates the LLM prefill stage by 7.1×, while maintaining 98.0% of the original accuracy. The code is available at https://github.com/LunarShen/FastVID.",
+   "arxiv": "2503.11187",
+   "authors": [
+    "Leqi Shen",
+    "Guoqiang Gong",
+    "Tao He",
+    "Yifeng Zhang",
+    "Pengzhang Liu",
+    "Sicheng Zhao",
+    "Guiguang Ding"
+   ],
+   "code": "https://github.com/LunarShen/FastVID",
+   "date": "2025-03-14",
+   "doi": "",
+   "key": "shen2025fastvid",
+   "labels": {
+    "Input Scope": [
+     "Video / streaming"
+    ]
+   },
+   "name": "FastVID",
+   "provisional": [],
+   "source": "survey",
+   "title": "FastVID: Dynamic Density Pruning for Fast Video Large Language Models",
+   "topic": "video-pruning",
+   "url": "",
+   "venue": "NeurIPS 2025"
+  },
+  {
+   "abstract": "Vision-language models (VLMs) pretrained on large-scale multimodal datasets encode rich visual and linguistic knowledge, making them a strong foundation for robotics. Rather than training robotic policies from scratch, recent approaches adapt VLMs into vision-language-action (VLA) models that enable natural language-driven perception and control. However, existing VLAs are typically massive--often with billions of parameters--leading to high training costs and limited real-world deployability. Moreover, they rely on academic and industrial datasets, overlooking the growing availability of community-collected data from affordable robotic platforms. In this work, we present SmolVLA, a small, efficient, and community-driven VLA that drastically reduces both training and inference costs, while retaining competitive performance. SmolVLA is designed to be trained on a single GPU and deployed on consumer-grade GPUs or even CPUs. To further improve responsiveness, we introduce an asynchronous inference stack decoupling perception and action prediction from action execution, allowing higher control rates with chunked action generation. Despite its compact size, SmolVLA achieves performance comparable to VLAs that are 10x larger. We evaluate SmolVLA on a range of both simulated as well as real-world robotic benchmarks and release all code, pretrained models, and training data.",
+   "arxiv": "2506.01844",
+   "authors": [
+    "Mustafa Shukor",
+    "Dana Aubakirova",
+    "Francesco Capuano",
+    "Pepijn Kooijmans",
+    "Steven Palma",
+    "Adil Zouitine",
+    "Michel Aractingi",
+    "Caroline Pascal",
+    "Martino Russi",
+    "Andres Marafioti",
+    "Simon Alibert",
+    "Matthieu Cord",
+    "Thomas Wolf",
+    "Remi Cadene"
+   ],
+   "code": "https://github.com/huggingface/lerobot",
+   "date": "2025-06-02",
+   "doi": "",
+   "key": "shukor2025smolvla",
+   "labels": {
+    "Component (where)": [
+     "Action head (VLA only)"
+    ],
+    "Lifecycle (when)": [
+     "Design-time (native or assembled)"
+    ],
+    "Scale": [
+     "Sub-1B"
+    ],
+    "VLA Coupling and Execution": [
+     "VLM backbone + action expert",
+     "Execution-time acceleration"
+    ]
+   },
+   "name": "SmolVLA",
+   "provisional": [],
+   "source": "survey",
+   "title": "SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics",
+   "topic": "compact-vla",
+   "url": "",
+   "venue": ""
+  },
+  {
+   "abstract": "Vision-Language-Action (VLA) models demonstrate remarkable potential for generalizable robotic manipulation. The performance of VLA models can be improved by integrating with action chunking, a critical technique for effective control. However, action chunking linearly scales up action dimensions in VLA models with increased chunking sizes. This reduces the inference efficiency. To tackle this problem, we propose PD-VLA, the first parallel decoding framework for VLA models integrated with action chunking. Our framework reformulates autoregressive decoding as a nonlinear system solved by parallel fixed-point iterations. This approach preserves model performance with mathematical guarantees while significantly improving decoding speed. In addition, it enables training-free acceleration without architectural changes, as well as seamless synergy with existing acceleration techniques. Extensive simulations validate that our PD-VLA maintains competitive success rates while achieving 2.52 times execution frequency on manipulators (with 7 degrees of freedom) compared with the fundamental VLA model. Furthermore, we experimentally identify the most effective settings for acceleration. Finally, real-world experiments validate its high applicability across different tasks.",
+   "arxiv": "2503.02310",
+   "authors": [
+    "Wenxuan Song",
+    "Jiayi Chen",
+    "Pengxiang Ding",
+    "Han Zhao",
+    "Wei Zhao",
+    "Zhide Zhong",
+    "Zongyuan Ge",
+    "Zhijun Li",
+    "Donglin Wang",
+    "Jun Ma",
+    "Lujia Wang",
+    "Haoang Li"
+   ],
+   "code": "",
+   "date": "2025-03-04",
+   "doi": "",
+   "key": "song2025pdvla",
+   "labels": {
+    "Component (where)": [
+     "Action head (VLA only)"
+    ],
+    "VLA Coupling and Execution": [
+     "Execution-time acceleration"
+    ]
+   },
+   "name": "PD-VLA",
+   "provisional": [
+    "Component (where)",
+    "VLA Coupling and Execution"
+   ],
+   "source": "survey",
+   "title": "PD-VLA: Accelerating Vision-Language-Action Model Integrated with Action Chunking via Parallel Decoding",
+   "topic": "compact-vla",
+   "url": "",
+   "venue": "IROS 2025"
+  },
+  {
+   "abstract": "",
+   "arxiv": "",
+   "authors": [
+    "Guohao Sun",
+    "Yufei Wang",
+    "Sizhuo Ma",
+    "Yuege Xie",
+    "Yuting Cheng",
+    "Zhiqiang Tao",
+    "Jian Wang"
+   ],
+   "code": "",
+   "date": "2026",
+   "doi": "",
+   "key": "sun2026ifprune",
+   "labels": {
+    "Pruning Stage": [
+     "Intra-LLM"
+    ],
+    "Scoring Signal": [
+     "Information-theoretic"
+    ],
+    "Selection Objective": [
+     "Information-theoretic"
+    ]
+   },
+   "name": "IF-Prune",
+   "provisional": [
+    "Pruning Stage",
+    "Selection Objective",
+    "Scoring Signal"
+   ],
+   "source": "survey",
+   "title": "IF-Prune: Information-Flow Guided Token Pruning for Efficient Vision-Language Models",
+   "topic": "image-pruning",
+   "url": "",
+   "venue": "CVPR 2026"
+  },
+  {
+   "abstract": "Mainstream Fast-Slow dual system vision-language-action models decouple a high-frequency action expert from a low-frequency vision-language model for efficiency, yet they face a fundamental frequency dilemma: large update gaps cause semantic drift from stale context, while small gaps erode the intended computational savings. Moreover, because the action expert receives only the VLM's final-layer representation at a single fixed frequency, rich intermediate features are discarded, limiting both information coupling and manipulation precision. Inspired by multi-timescale neural processing in the human brain, we introduce UniFS, a unified fast-to-slow architecture that resolves these challenges through three key designs. First, we stratify the VLM layers into groups with progressively decreasing update frequencies, enabling shallow layers to capture fast-changing dynamics while deeper layers cache stable semantic context. Second, a latent vector inversion mechanism re-routes the interaction order between multi-scale VLM features and the action expert, aligning fast-varying representations with fine-grained action decoding and slow-varying ones with coarse planning. Third, a multi-level supervision strategy enforces a coarse-to-fine learning hierarchy across temporal scales. Together, these designs enable richer cross-frequency information transfer within a single backbone, while the low-frequency pathways additionally preserve temporal context across steps. Experiments on LIBERO show that UniFS achieves state-of-the-art performance (98.3% average success rate, a 2.5% gain over VLA-Adapter baseline) while reducing average inference latency from 36.5 ms to 17.8 ms (2.1× speedup). Real-robot experiments on a Franka platform further validate its practical applicability. Code is opensourced at https://github.com/linsun449/UniFS.",
+   "arxiv": "2606.22794",
+   "authors": [
+    "Lin Sun",
+    "Zhiwei Guan",
+    "Conglin Wang",
+    "Zihong Chen",
+    "Jianhai Yu",
+    "Zongsheng Li",
+    "Boyong He",
+    "Tao Sun",
+    "Jiale Cao",
+    "Lige Liu"
+   ],
+   "code": "https://github.com/linsun449/UniFS",
+   "date": "2026-06-22",
+   "doi": "",
+   "key": "sun2026unifs",
+   "labels": {
+    "VLA Coupling and Execution": [
+     "Dual-system (slow VLM, fast policy)"
+    ]
+   },
+   "name": "UniFS",
+   "provisional": [
+    "VLA Coupling and Execution"
+   ],
+   "source": "survey",
+   "title": "UniFS: Unified Fast-to-Slow Hierarchical Architecture for Vision-Language-Action Models",
+   "topic": "compact-vla",
+   "url": "",
+   "venue": ""
+  },
+  {
+   "abstract": "Vision-Language Models (VLMs) have recently demonstrated remarkable capabilities in visual understanding and reasoning, but they also impose significant computational burdens due to long visual sequence inputs. Recent works address this issue by pruning unimportant visual tokens, achieving substantial computational reduction while maintaining model performance. The core of token pruning lies in determining token importance, with current approaches primarily relying on attention scores from vision encoders or Large Language Models (LLMs). In this paper, we analyze the effectiveness of attention mechanisms in both vision encoders and LLMs. We find that vision encoders suffer from attention sink, leading to poor focus on informative foreground regions, while in LLMs, although prior studies have identified attention bias toward token positions, text-to-vision attention demonstrates resistance to this bias and enables effective pruning guidance in middle layers. Based on these observations, we propose LearnPruner, a two-stage token pruning framework that first removes redundant vision tokens via a learnable pruning module after the vision encoder, then retains only task-relevant tokens in the LLM's middle layer. Experimental results show that our LearnPruner can preserve approximately 95% of the original performance while using only 5.5% of vision tokens, and achieve 3.2× inference acceleration, demonstrating a superior accuracy-efficiency trade-off.",
+   "arxiv": "2604.23950",
+   "authors": [
+    "Rinyoichi Takezoe",
+    "Yaqian Li",
+    "Zihao Bo",
+    "Anzhou Hou",
+    "Mo Guang",
+    "Kaiwen Long"
+   ],
+   "code": "",
+   "date": "2026-04-27",
+   "doi": "",
+   "key": "takezoe2026learnpruner",
+   "labels": {
+    "Pruning Stage": [
+     "Multi-stage"
+    ],
+    "Query Conditioning": [
+     "Hybrid (agnostic + query-guided)"
+    ],
+    "Scoring Signal": [
+     "Learned predictor"
+    ]
+   },
+   "name": "LearnPruner",
+   "provisional": [],
+   "source": "survey",
+   "title": "LearnPruner: Rethinking Attention-based Token Pruning in Vision Language Models",
+   "topic": "image-pruning",
+   "url": "",
+   "venue": "ICLR 2026"
+  },
+  {
+   "abstract": "Vision-Language-Action (VLA) models have emerged as a powerful paradigm for general-purpose robot control through natural language instructions. However, their high inference cost-stemming from large-scale token computation and autoregressive decoding-poses significant challenges for real-time deployment and edge applications. While prior work has primarily focused on architectural optimization, we take a different perspective by identifying a dual form of redundancy in VLA models: (i) high similarity across consecutive action steps, and (ii) substantial redundancy in visual tokens. Motivated by these observations, we propose FlashVLA, the first training-free and plug-and-play acceleration framework that enables action reuse in VLA models. FlashVLA improves inference efficiency through a token-aware action reuse mechanism that avoids redundant decoding across stable action steps, and an information-guided visual token selection strategy that prunes low-contribution tokens. Extensive experiments on the LIBERO benchmark show that FlashVLA reduces FLOPs by 55.7% and latency by 36.0%, with only a 0.7% drop in task success rate. These results demonstrate the effectiveness of FlashVLA in enabling lightweight, low-latency VLA inference without retraining.",
+   "arxiv": "2505.21200",
+   "authors": [
+    "Xudong Tan",
+    "Yaoxin Yang",
+    "Peng Ye",
+    "Jialin Zheng",
+    "Bizhe Bai",
+    "Xinyi Wang",
+    "Jia Hao",
+    "Tao Chen"
+   ],
+   "code": "",
+   "date": "2025-05-27",
+   "doi": "",
+   "key": "tan2025think",
+   "labels": {
+    "Lifecycle (when)": [
+     "Post-training (training-free)"
+    ],
+    "VLA Coupling and Execution": [
+     "Execution-time acceleration"
+    ]
+   },
+   "name": "FlashVLA",
+   "provisional": [
+    "Lifecycle (when)",
+    "VLA Coupling and Execution"
+   ],
+   "source": "survey",
+   "title": "Think Twice, Act Once: Token-Aware Compression and Action Reuse for Efficient Inference in Vision-Language-Action Models",
+   "topic": "vla-pruning",
+   "url": "",
+   "venue": ""
+  },
+  {
+   "abstract": "Multimodal Large Language Models (MLLMs) have demonstrated impressive capabilities, yet they encounter significant computational bottlenecks due to the massive volume of visual tokens. Consequently, visual token pruning, which substantially reduces the token count, has emerged as a critical technique for accelerating MLLM inference. Existing approaches focus on token importance, diversity, or an intuitive combination of both, without a principled framework for their optimal integration. To address this issue, we first conduct a systematic analysis to characterize the trade-off between token importance and semantic diversity. Guided by this analysis, we propose the Importance and Diversity Pruner (IDPruner), which leverages the Maximal Marginal Relevance (MMR) algorithm to achieve a Pareto-optimal balance between these two objectives. Crucially, our method operates without requiring attention maps, ensuring full compatibility with FlashAttention and efficient deployment via one-shot pruning. We conduct extensive experiments across various model architectures and multimodal benchmarks, demonstrating that IDPruner achieves state-of-the-art performance and superior generalization across diverse architectures and tasks. Notably, on Qwen2.5-VL-7B-Instruct, IDPruner retains 95.18% of baseline performance when pruning 75% of the tokens, and still maintains 86.40% even under an extreme 90% pruning ratio. Our code is available at https://github.com/Tencent/AngelSlim.",
+   "arxiv": "2602.13315",
+   "authors": [
+    "Yifan Tan",
+    "Yifu Sun",
+    "Shirui Huang",
+    "Hong Liu",
+    "Guanghua Yu",
+    "Jianchen Zhu",
+    "Yangdong Deng"
+   ],
+   "code": "https://github.com/Tencent/AngelSlim",
+   "date": "2026-02-10",
+   "doi": "",
+   "key": "tan2026idpruner",
+   "labels": {
+    "Budget Allocation": [
+     "Fixed ratio"
+    ],
+    "Input Scope": [
+     "Single image"
+    ],
+    "Pruning Stage": [
+     "Projector / Pre-LLM"
+    ],
+    "Query Conditioning": [
+     "Query-agnostic"
+    ],
+    "Reduction Operation": [
+     "Drop"
+    ],
+    "Scoring Signal": [
+     "Feature similarity / geometry"
+    ],
+    "Selection Objective": [
+     "Importance--diversity hybrid"
+    ]
+   },
+   "name": "IDPruner",
+   "provisional": [],
+   "source": "survey",
+   "title": "IDPruner: Harmonizing Importance and Diversity in Visual Token Pruning for MLLMs",
+   "topic": "image-pruning",
+   "url": "",
+   "venue": ""
+  },
+  {
+   "abstract": "Large Vision-Language Models (LVLMs) process multimodal inputs consisting of text tokens and vision tokens extracted from images or videos. Due to the rich visual information, a single image can generate thousands of vision tokens, leading to high computational costs during the prefilling stage and significant memory overhead during decoding. Existing methods attempt to prune redundant vision tokens, revealing substantial redundancy in visual representations. However, these methods often struggle in shallow layers due to the lack of sufficient contextual information. We argue that many visual tokens are inherently redundant even in shallow layers and can be safely and effectively pruned with appropriate contextual signals. In this work, we propose CoViPAL, a layer-wise contextualized visual token pruning method that employs a Plug-and-Play Pruning Module (PPM) to predict and remove redundant vision tokens before they are processed by the LVLM. The PPM is lightweight, model-agnostic, and operates independently of the LVLM architecture, ensuring seamless integration with various models. Extensive experiments on multiple benchmarks demonstrate that CoViPAL outperforms training-free pruning methods under equal token budgets and surpasses training-based methods with comparable supervision. CoViPAL offers a scalable and efficient solution to improve inference efficiency in LVLMs without compromising accuracy.",
+   "arxiv": "2508.17243",
+   "authors": [
+    "Zicong Tang",
+    "Ziyang Ma",
+    "Suqing Wang",
+    "Zuchao Li",
+    "Lefei Zhang",
+    "Hai Zhao",
+    "Yun Li",
+    "Qianren Wang"
+   ],
+   "code": "",
+   "date": "2025-08-24",
+   "doi": "",
+   "key": "tang2025covipal",
+   "labels": {
+    "Budget Allocation": [
+     "Progressive (layer-wise)"
+    ],
+    "Pruning Stage": [
+     "Intra-LLM"
+    ]
+   },
+   "name": "CoViPAL",
+   "provisional": [],
+   "source": "survey",
+   "title": "CoViPAL: Layer-wise Contextualized Visual Token Pruning for Large Vision-Language Models",
+   "topic": "image-pruning",
+   "url": "https://aclanthology.org/2025.findings-emnlp.1127/",
+   "venue": "Findings of EMNLP 2025"
+  },
+  {
+   "abstract": "Large policies pretrained on diverse robot datasets have the potential to transform robotic learning: instead of training new policies from scratch, such generalist robot policies may be finetuned with only a little in-domain data, yet generalize broadly. However, to be widely applicable across a range of robotic learning scenarios, environments, and tasks, such policies need to handle diverse sensors and action spaces, accommodate a variety of commonly used robotic platforms, and finetune readily and efficiently to new domains. In this work, we aim to lay the groundwork for developing open-source, widely applicable, generalist policies for robotic manipulation. As a first step, we introduce Octo, a large transformer-based policy trained on 800k trajectories from the Open X-Embodiment dataset, the largest robot manipulation dataset to date. It can be instructed via language commands or goal images and can be effectively finetuned to robot setups with new sensory inputs and action spaces within a few hours on standard consumer GPUs. In experiments across 9 robotic platforms, we demonstrate that Octo serves as a versatile policy initialization that can be effectively finetuned to new observation and action spaces. We also perform detailed ablations of design decisions for the Octo model, from architecture to training data, to guide future research on building generalist robot models.",
+   "arxiv": "2405.12213",
+   "authors": [
+    "Octo Model Team",
+    "Dibya Ghosh",
+    "Homer Walke",
+    "Karl Pertsch",
+    "Kevin Black",
+    "Oier Mees",
+    "Sudeep Dasari",
+    "Joey Hejna",
+    "Tobias Kreiman",
+    "Charles Xu",
+    "Jianlan Luo",
+    "You Liang Tan",
+    "Lawrence Yunliang Chen",
+    "Pannag Sanketi",
+    "Quan Vuong",
+    "Ted Xiao",
+    "Dorsa Sadigh",
+    "Chelsea Finn",
+    "Sergey Levine"
+   ],
+   "code": "",
+   "date": "2024-05-20",
+   "doi": "",
+   "key": "team2024octo",
+   "labels": {
+    "Component (where)": [
+     "Action head (VLA only)"
+    ]
+   },
+   "name": "Octo",
+   "provisional": [],
+   "source": "survey",
+   "title": "Octo: An Open-Source Generalist Robot Policy",
+   "topic": "compact-vla",
+   "url": "",
+   "venue": ""
+  },
+  {
+   "abstract": "Vision-language-action (VLA) models inherit a shared synchronous clock from vision-language pretraining, processing every input at one rate. This is misaligned with physical interaction, where a high-frequency modality changes at hundreds of hertz, vision evolves more slowly, and language stays constant across an episode. A synchronous VLA oversamples slow modalities, undersamples fast ones, and caps action generation at the lowest effective frequency. We hypothesize that decoupling temporal processing per modality, letting each update and retain information at its own sensor rate, yields stronger representations and more robust control. We present DAM-VLA, which maintains per-modality latent buffers refreshed at sensor rates and read continuously by the action head, integrating new high-frequency modalities through gated cross-attention that leaves the pretrained backbone intact. Across seven contact-rich real-world manipulation tasks, DAM-VLA more than doubles the average success rate of the strongest synchronous baseline (95.2% vs.\\ 40.95%) while sustaining smooth, reactive 100\\,Hz control. Project website: \\hrefhttps://intuitive-robots.github.io/DAM-VLA/intuitive-robots.github.io/DAM-VLA/",
+   "arxiv": "2606.12105",
+   "authors": [
+    "Pankhuri Vanjani",
+    "Zhuoyue Li",
+    "Jakub Suliga",
+    "Moritz Reuss",
+    "Gianluca Geraci",
+    "Xinkai Jiang",
+    "Rudolf Lioutikov"
+   ],
+   "code": "",
+   "date": "2026-06-10",
+   "doi": "",
+   "key": "vanjani2026damvla",
+   "labels": {
+    "VLA Coupling and Execution": [
+     "Dual-system (slow VLM, fast policy)"
+    ]
+   },
+   "name": "DAM-VLA",
+   "provisional": [
+    "VLA Coupling and Execution"
+   ],
+   "source": "survey",
+   "title": "DAM-VLA: Decoupled Asynchronous Multimodal Vision Language Action model",
+   "topic": "compact-vla",
+   "url": "",
+   "venue": ""
+  },
+  {
+   "abstract": "",
+   "arxiv": "",
+   "authors": [
+    "Hyein Seo",
+    "Yong Suk Choi"
+   ],
+   "code": "",
+   "date": "2025",
+   "doi": "10.3390/app15179463",
+   "key": "vprune2024",
+   "labels": {
+    "Pruning Stage": [
+     "Pre-encoder"
+    ],
+    "Query Conditioning": [
+     "Query-agnostic"
+    ],
+    "Reduction Operation": [
+     "Drop"
+    ]
+   },
+   "name": "V-Prune",
+   "provisional": [],
+   "source": "survey",
+   "title": "V-PRUNE: Semantic-Aware Patch Pruning Before Tokenization in Vision–Language Model Inference",
+   "topic": "image-pruning",
+   "url": "https://www.mdpi.com/2076-3417/15/17/9463",
+   "venue": "Applied Sciences 2025"
+  },
+  {
+   "abstract": "Pre-trained vision-language models (VLMs) have achieved impressive results in a range of vision-language tasks. However, popular VLMs usually consist of hundreds of millions of parameters which brings challenges for fine-tuning and deployment in real-world applications due to space, memory, and latency constraints. In this work, we introduce a distilling then pruning framework to compress large vision-language models into smaller, faster, and more accurate ones. We first shrink the size of a pre-trained large VLM and apply knowledge distillation in the vision-language pre-training stage to obtain a task-agnostic compact VLM. Then we propose a modal-adaptive pruning algorithm to automatically infer the importance of vision and language modalities for different downstream tasks and adaptively remove redundant structures and neurons in different encoders with controllable target sparsity. We apply our framework to train EfficientVLM, a fast and accurate vision-language model consisting of 6 vision layers, 3 text layers, and 3 cross-modal fusion layers, accounting for only 93 million parameters in total, which is 44.3% of the teacher model. EfficientVLM retains 98.4% performance of the teacher model and accelerates its inference speed by 2.2x. EfficientVLM achieves a large absolute improvement over previous SoTA efficient VLMs of similar sizes by a large margin on various vision-language tasks, including VQAv2 (+4.9%), NLVR2 (+5.6%), ITR (R@1 on TR +17.2%, on IR + 15.6% ) and COCO caption generation (CIDEr +6.5), demonstrating a large potential on training lightweight VLMs.",
+   "arxiv": "2210.07795",
+   "authors": [
+    "Tiannan Wang",
+    "Wangchunshu Zhou",
+    "Yan Zeng",
+    "Xinsong Zhang"
+   ],
+   "code": "",
+   "date": "2022-10-14",
+   "doi": "",
+   "key": "wang2023efficientvlm",
+   "labels": {
+    "Lifecycle (when)": [
+     "Training-time (distillation, QAT, learned pruning)"
+    ]
+   },
+   "name": "EfficientVLM",
+   "provisional": [],
+   "source": "survey",
+   "title": "EfficientVLM: Fast and Accurate Vision-Language Models via Knowledge Distillation and Modal-adaptive Pruning",
+   "topic": "distill-quant",
+   "url": "",
+   "venue": "Findings of ACL 2023"
+  },
+  {
+   "abstract": "In large vision-language models (LVLMs), images serve as inputs that carry a wealth of information. As the idiom \"A picture is worth a thousand words\" implies, representing a single image in current LVLMs can require hundreds or even thousands of tokens. This results in significant computational costs, which grow quadratically as input image resolution increases, thereby severely impacting the efficiency of both training and inference. Previous approaches have attempted to reduce the number of image tokens either before or within the early layers of LVLMs. However, these strategies inevitably result in the loss of crucial image information, ultimately diminishing model performance. To address this challenge, we conduct an empirical study revealing that all visual tokens are necessary for LVLMs in the shallow layers, and token redundancy progressively increases in the deeper layers of the model. To this end, we propose PyramidDrop, a visual redundancy reduction strategy for LVLMs to boost their efficiency in both training and inference with neglectable performance loss. Specifically, we partition the LVLM into several stages and drop part of the image tokens at the end of each stage with a pre-defined ratio, creating pyramid-like visual tokens across model layers. The dropping is based on a lightweight similarity calculation with a negligible time overhead. Extensive experiments demonstrate that PyramidDrop can achieve a 40% training time and 55% inference FLOPs acceleration of LLaVA-NeXT with comparable performance. Besides, the PyramidDrop could also serve as a plug-and-play strategy for inference acceleration without training, with better performance and lower inference cost than counterparts. Code is available at https://github.com/Cooperx521/PyramidDrop.",
+   "arxiv": "2410.17247",
+   "authors": [
+    "Long Xing",
+    "Qidong Huang",
+    "Xiaoyi Dong",
+    "Jiajie Lu",
+    "Pan Zhang",
+    "Yuhang Zang",
+    "Yuhang Cao",
+    "Conghui He",
+    "Jiaqi Wang",
+    "Feng Wu",
+    "Dahua Lin"
+   ],
+   "code": "https://github.com/Cooperx521/PyramidDrop",
+   "date": "2024-10-22",
+   "doi": "",
+   "key": "wang2025PDrop",
+   "labels": {
+    "Budget Allocation": [
+     "Progressive (layer-wise)"
+    ],
+    "Pruning Stage": [
+     "Intra-LLM"
+    ],
+    "Query Conditioning": [
+     "Query-aware"
+    ],
+    "Reduction Operation": [
+     "Drop"
+    ],
+    "Scoring Signal": [
+     "Attention-based"
+    ],
+    "Selection Objective": [
+     "Importance-based"
+    ]
+   },
+   "name": "PyramidDrop",
+   "provisional": [],
+   "source": "survey",
+   "title": "Conical Visual Concentration for Efficient Large Vision-Language Models",
+   "topic": "image-pruning",
+   "url": "",
+   "venue": "CVPR 2025"
+  },
+  {
+   "abstract": "Deploying powerful Vision-Language-Action (VLA) models on edge devices is limited by their massive size. In this paper, we take a deployment-oriented view of VLA training: we target efficiency through model design and optimization, rather than relying solely on post-hoc compression. Thus, we propose BitVLA, a fully native 1-bit VLA model for robotic manipulation, where every parameters is ternary, i.e., -1,0,1. BitVLA is built on the publicly available 1-bit LLM BitNet b1.58 2B4T, and is trained as a vision-language-action policy that inherits the compactness of 1-bit pretraining while retaining strong task performance. To further reduce the memory footprint of the vision backbone, we introduce Quantize-then-Distill, a post-training quantization-aware training strategy that compresses a full-precision vision encoder to 1.58-bit weights, while a full-precision teacher guides representation alignment during training. Across simulation benchmarks and real-world tasks, BitVLA matches the performance of the full-precision OpenVLA-OFT baseline, while reducing model memory by 11.0x and end-to-end latency by 4.4x. These results suggest a practical path toward training-time efficiency-accuracy co-design for embodied policies, enabling competitive manipulation capability on memory-constrained edge robotic platforms. We release the code in https://github.com/ustcwhy/BitVLA, model weights in https://huggingface.co/lxsy/bitvla-bf16.",
+   "arxiv": "2506.07530",
+   "authors": [
+    "Hongyu Wang",
+    "Chuyan Xiong",
+    "Ruiping Wang",
+    "Xilin Chen"
+   ],
+   "code": "https://github.com/ustcwhy/BitVLA",
+   "date": "2025-06-09",
+   "doi": "",
+   "key": "wang2025bitvla",
+   "labels": {
+    "Component (where)": [
+     "Numerical precision"
+    ],
+    "Lifecycle (when)": [
+     "Training-time (distillation, QAT, learned pruning)"
+    ],
+    "VLA Coupling and Execution": [
+     "Monolithic single stream"
+    ]
+   },
+   "name": "BitVLA",
+   "provisional": [
+    "Component (where)",
+    "Lifecycle (when)",
+    "VLA Coupling and Execution"
+   ],
+   "source": "survey",
+   "title": "BitVLA: 1-bit Vision-Language-Action Models for Robotics Manipulation",
+   "topic": "compact-vla",
+   "url": "",
+   "venue": ""
+  },
+  {
+   "abstract": "Pruning is a typical acceleration technique for compute-bound models by removing computation on unimportant values. Recently, it has been applied to accelerate Vision-Language-Action (VLA) model inference. However, existing acceleration methods focus on local information from the current action step and ignore the global context, leading to >20% success rate drop and limited speedup in some scenarios. In this paper, we point out spatial-temporal consistency in VLA tasks: input images in consecutive steps exhibit high similarity, and propose the key insight that token selection should combine local information with global context of the model. Based on this, we propose SpecPrune-VLA, a training-free, two-level pruning method with heuristic control. (1) Action-level static pruning. We leverage global history and local attention to statically reduce visual tokens per action. (2) Layer-level dynamic pruning. We prune tokens adaptively per layer based on layer-wise importance. (3) Lightweight action-aware controller: We classify actions as coarse- or fine-grained by the speed of the end effector and adjust pruning aggressiveness accordingly. Extensive experiments show that SpecPrune-VLA achieves up to 1.57× speedup in LIBERO simulation and 1.70× on real-world tasks, with negligible success rate degradation.",
+   "arxiv": "2509.05614",
+   "authors": [
+    "Hanzhen Wang",
+    "Jiaming Xu",
+    "Yushun Xiang",
+    "Jiayi Pan",
+    "Yongkang Zhou",
+    "Yong-Lu Li",
+    "Guohao Dai"
+   ],
+   "code": "https://github.com/alexwhz-sjtu/SpecPrune-VLA",
+   "date": "2025-09-06",
+   "doi": "",
+   "key": "wang2025specprunevla",
+   "labels": {
+    "Lifecycle (when)": [
+     "Post-training (training-free)"
+    ]
+   },
+   "name": "SpecPrune-VLA",
+   "provisional": [
+    "Lifecycle (when)"
+   ],
+   "source": "survey",
+   "title": "SpecPrune-VLA: Accelerating Vision-Language-Action Models via Action-Aware Self-Speculative Pruning",
+   "topic": "vla-pruning",
+   "url": "",
+   "venue": "ICML 2026"
+  },
+  {
+   "abstract": "Multimodal large language models (MLLMs) incur substantial inference cost due to the processing of hundreds of visual tokens per image. Although token pruning has proven effective for accelerating inference, determining when and where to prune remains largely heuristic. Existing approaches typically rely on static, empirically selected layers, which limit interpretability and transferability across models. In this work, we introduce a matrix-entropy perspective and identify an \"Entropy Collapse Layer\" (ECL), where the information content of visual representations exhibits a sharp and consistent drop, which provides a principled criterion for selecting the pruning stage. Building on this observation, we propose EntropyPrune, a novel matrix-entropy-guided token pruning framework that quantifies the information value of individual visual tokens and prunes redundant ones without relying on attention maps. Moreover, to enable efficient computation, we exploit the spectral equivalence of dual Gram matrices, reducing the complexity of entropy computation and yielding up to a 64x theoretical speedup. Extensive experiments on diverse multimodal benchmarks demonstrate that EntropyPrune consistently outperforms state-of-the-art pruning methods in both accuracy and efficiency. On LLaVA-1.5-7B, our method achieves a 68.2% reduction in FLOPs while preserving 96.0% of the original performance. Furthermore, EntropyPrune generalizes effectively to high-resolution and video-based models, highlighting the strong robustness and scalability in practical MLLM acceleration. The code will be publicly available at https://github.com/YahongWang1/EntropyPrune.",
+   "arxiv": "2602.17196",
+   "authors": [
+    "Yahong Wang",
+    "Juncheng Wu",
+    "Zhangkai Ni",
+    "Chengmei Yang",
+    "Yihang Liu",
+    "Longzhen Yang",
+    "Yuyin Zhou",
+    "Ying Wen",
+    "Lianghua He"
+   ],
+   "code": "https://github.com/YahongWang1/EntropyPrune",
+   "date": "2026-02-19",
+   "doi": "",
+   "key": "wang2026entropyprune",
+   "labels": {
+    "Pruning Stage": [
+     "Vision encoder"
+    ],
+    "Scoring Signal": [
+     "Information-theoretic"
+    ],
+    "Selection Objective": [
+     "Information-theoretic"
+    ]
+   },
+   "name": "EntropyPrune",
+   "provisional": [
+    "Pruning Stage",
+    "Selection Objective",
+    "Scoring Signal"
+   ],
+   "source": "survey",
+   "title": "EntropyPrune: Matrix Entropy Guided Visual Token Pruning for Multimodal Large Language Models",
+   "topic": "image-pruning",
+   "url": "",
+   "venue": "Findings of EMNLP 2026"
+  },
+  {
+   "abstract": "Vision tokens in multimodal large language models often dominate huge computational overhead due to their excessive length compared to linguistic modality. Abundant recent methods aim to solve this problem with token pruning, which first defines an importance criterion for tokens and then prunes the unimportant vision tokens during inference. However, in this paper, we show that the importance is not an ideal indicator to decide whether a token should be pruned. Surprisingly, it usually results in inferior performance than random token pruning and leading to incompatibility to efficient attention computation operators.Instead, we propose DART (Duplication-Aware Reduction of Tokens), which prunes tokens based on its duplication with other tokens, leading to significant and training-free acceleration. Concretely, DART selects a small subset of pivot tokens and then retains the tokens with low duplication to the pivots, ensuring minimal information loss during token pruning. Experiments demonstrate that DART can prune 88.9% vision tokens while maintaining comparable performance, leading to a 1.99× and 2.99× speed-up in total time and prefilling stage, respectively, with good compatibility to efficient attention operators. Our codes are available at https://github.com/ZichenWen1/DART.",
+   "arxiv": "2502.11494",
+   "authors": [
+    "Zichen Wen",
+    "Yifeng Gao",
+    "Shaobo Wang",
+    "Junyuan Zhang",
+    "Qintong Zhang",
+    "Weijia Li",
+    "Conghui He",
+    "Linfeng Zhang"
+   ],
+   "code": "https://github.com/ZichenWen1/DART",
+   "date": "2025-02-17",
+   "doi": "10.18653/v1/2025.emnlp-main.505",
+   "key": "wen2025dart",
+   "labels": {
+    "Budget Allocation": [
+     "Fixed ratio"
+    ],
+    "Pruning Stage": [
+     "Intra-LLM"
+    ],
+    "Query Conditioning": [
+     "Query-agnostic"
+    ],
+    "Reduction Operation": [
+     "Drop"
+    ],
+    "Scoring Signal": [
+     "Feature similarity / geometry"
+    ],
+    "Selection Objective": [
+     "Diversity / coverage-based"
+    ]
+   },
+   "name": "DART",
+   "provisional": [],
+   "source": "survey",
+   "title": "Stop Looking for Important Tokens in Multimodal Language Models: Duplication Matters More",
+   "topic": "image-pruning",
+   "url": "https://aclanthology.org/2025.emnlp-main.505/",
+   "venue": "EMNLP 2025"
+  },
+  {
+   "abstract": "Enabling robots to perform diverse tasks across varied environments is a central challenge in robot learning. While vision-language-action (VLA) models have shown promise for generalizable robot skills, realizing their full potential requires addressing limitations in action representation and efficient training. Current VLA models often focus on scaling the vision-language model (VLM) component, while the action space representation remains a critical bottleneck. This paper introduces DexVLA, a novel framework designed to enhance the efficiency and generalization capabilities of VLAs for complex, long-horizon tasks across diverse robot embodiments. DexVLA features a novel diffusion-based action expert, scaled to one billion parameters, designed for cross-embodiment learning. A novel embodiment curriculum learning strategy facilitates efficient training: (1) pre-training the diffusion expert that is separable from the VLA on cross-embodiment data, (2) aligning the VLA model to specific embodiments, and (3) post-training for rapid adaptation to new tasks. We conduct comprehensive experiments across multiple embodiments, including single-arm, bimanual, and dexterous hand, demonstrating DexVLA's adaptability to challenging tasks without task-specific adaptation, its ability to learn dexterous skills on novel embodiments with limited data, and its capacity to complete complex, long-horizon tasks using only direct language prompting, such as laundry folding. In all settings, our method demonstrates superior performance compared to state-of-the-art models like Octo, OpenVLA, and Diffusion Policy.",
+   "arxiv": "2502.05855",
+   "authors": [
+    "Junjie Wen",
+    "Yichen Zhu",
+    "Jinming Li",
+    "Zhibin Tang",
+    "Chaomin Shen",
+    "Feifei Feng"
+   ],
+   "code": "",
+   "date": "2025-02-09",
+   "doi": "",
+   "key": "wen2025dexvla",
+   "labels": {
+    "Component (where)": [
+     "Action head (VLA only)"
+    ],
+    "VLA Coupling and Execution": [
+     "VLM backbone + action expert"
+    ]
+   },
+   "name": "DexVLA",
+   "provisional": [],
+   "source": "survey",
+   "title": "DexVLA: Vision-Language Model with Plug-In Diffusion Expert for General Robot Control",
+   "topic": "compact-vla",
+   "url": "",
+   "venue": "CoRL 2025"
+  },
+  {
+   "abstract": "Vision-Language-Action (VLA) models have shown remarkable potential in visuomotor control and instruction comprehension through end-to-end learning processes. However, current VLA models face significant challenges: they are slow during inference and require extensive pre-training on large amounts of robotic data, making real-world deployment difficult. In this paper, we introduce a new family of compact vision-language-action models, called TinyVLA, which offers two key advantages over existing VLA models: (1) faster inference speeds, and (2) improved data efficiency, eliminating the need for pre-training stage. Our framework incorporates two essential components to build TinyVLA: (1) initializing the policy backbone with robust, high-speed multimodal models, and (2) integrating a diffusion policy decoder during fine-tuning to enable precise robot actions. We conducted extensive evaluations of TinyVLA in both simulation and on real robots, demonstrating that our approach significantly outperforms the state-of-the-art VLA model, OpenVLA, in terms of speed and data efficiency, while delivering comparable or superior performance. Additionally, TinyVLA exhibits strong generalization capabilities across various dimensions, including language instructions, novel objects, unseen positions, changes in object appearance, background variations, and environmental shifts, often matching or exceeding the performance of OpenVLA. We believe that \\methodname offers an interesting perspective on utilizing pre-trained multimodal models for policy learning. Our project is at https://tiny-vla.github.io.",
+   "arxiv": "2409.12514",
+   "authors": [
+    "Junjie Wen",
+    "Yichen Zhu",
+    "Jinming Li",
+    "Minjie Zhu",
+    "Kun Wu",
+    "Zhiyuan Xu",
+    "Ning Liu",
+    "Ran Cheng",
+    "Chaomin Shen",
+    "Yaxin Peng",
+    "Feifei Feng",
+    "Jian Tang"
+   ],
+   "code": "",
+   "date": "2024-09-19",
+   "doi": "",
+   "key": "wen2025tinyvla",
+   "labels": {
+    "Component (where)": [
+     "Action head (VLA only)"
+    ],
+    "Lifecycle (when)": [
+     "Design-time (native or assembled)"
+    ],
+    "Scale": [
+     "Sub-1B"
+    ],
+    "VLA Coupling and Execution": [
+     "VLM backbone + action expert"
+    ]
+   },
+   "name": "TinyVLA",
+   "provisional": [],
+   "source": "survey",
+   "title": "TinyVLA: Towards Fast, Data-Efficient Vision-Language-Action Models for Robotic Manipulation",
+   "topic": "compact-vla",
+   "url": "",
+   "venue": "IEEE RA-L 2025"
+  },
+  {
+   "abstract": "We present DeepSeek-VL2, an advanced series of large Mixture-of-Experts (MoE) Vision-Language Models that significantly improves upon its predecessor, DeepSeek-VL, through two key major upgrades. For the vision component, we incorporate a dynamic tiling vision encoding strategy designed for processing high-resolution images with different aspect ratios. For the language component, we leverage DeepSeekMoE models with the Multi-head Latent Attention mechanism, which compresses Key-Value cache into latent vectors, to enable efficient inference and high throughput. Trained on an improved vision-language dataset, DeepSeek-VL2 demonstrates superior capabilities across various tasks, including but not limited to visual question answering, optical character recognition, document/table/chart understanding, and visual grounding. Our model series is composed of three variants: DeepSeek-VL2-Tiny, DeepSeek-VL2-Small and DeepSeek-VL2, with 1.0B, 2.8B and 4.5B activated parameters respectively. DeepSeek-VL2 achieves competitive or state-of-the-art performance with similar or fewer activated parameters compared to existing open-source dense and MoE-based models. Codes and pre-trained models are publicly accessible at https://github.com/deepseek-ai/DeepSeek-VL2.",
+   "arxiv": "2412.10302",
+   "authors": [
+    "Zhiyu Wu",
+    "Xiaokang Chen",
+    "Zizheng Pan",
+    "Xingchao Liu",
+    "Wen Liu",
+    "Damai Dai",
+    "Huazuo Gao",
+    "Yiyang Ma",
+    "Chengyue Wu",
+    "Bingxuan Wang",
+    "Zhenda Xie",
+    "Yu Wu",
+    "Kai Hu",
+    "Jiawei Wang",
+    "Yaofeng Sun",
+    "Yukun Li",
+    "Yishi Piao",
+    "Kang Guan",
+    "Aixin Liu",
+    "Xin Xie",
+    "Yuxiang You",
+    "Kai Dong",
+    "Xingkai Yu",
+    "Haowei Zhang",
+    "Liang Zhao",
+    "Yisong Wang",
+    "Chong Ruan"
+   ],
+   "code": "https://github.com/deepseek-ai/DeepSeek-VL2",
+   "date": "2024-12-13",
+   "doi": "",
+   "key": "wu2024deepseekvl2",
+   "labels": {
+    "Component (where)": [
+     "Language backbone"
+    ]
+   },
+   "name": "DeepSeek-VL2-Tiny",
+   "provisional": [
+    "Component (where)"
+   ],
+   "source": "survey",
+   "title": "DeepSeek-VL2: Mixture-of-Experts Vision-Language Models for Advanced Multimodal Understanding",
+   "topic": "compact-vlm",
+   "url": "",
+   "venue": ""
+  },
+  {
+   "abstract": "We introduce Xmodel-VLM, a cutting-edge multimodal vision language model. It is designed for efficient deployment on consumer GPU servers. Our work directly confronts a pivotal industry issue by grappling with the prohibitive service costs that hinder the broad adoption of large-scale multimodal systems. Through rigorous training, we have developed a 1B-scale language model from the ground up, employing the LLaVA paradigm for modal alignment. The result, which we call Xmodel-VLM, is a lightweight yet powerful multimodal vision language model. Extensive testing across numerous classic multimodal benchmarks has revealed that despite its smaller size and faster execution, Xmodel-VLM delivers performance comparable to that of larger models. Our model checkpoints and code are publicly available on GitHub at https://github.com/XiaoduoAILab/XmodelVLM.",
+   "arxiv": "2405.09215",
+   "authors": [
+    "Wanting Xu",
+    "Yang Liu",
+    "Langping He",
+    "Xucheng Huang",
+    "Ling Jiang"
+   ],
+   "code": "https://github.com/XiaoduoAILab/XmodelVLM",
+   "date": "2024-05-15",
+   "doi": "",
+   "key": "xu2024xmodel",
+   "labels": {
+    "Component (where)": [
+     "Language backbone"
+    ],
+    "Lifecycle (when)": [
+     "Design-time (native or assembled)"
+    ],
+    "Scale": [
+     "1--3B"
+    ]
+   },
+   "name": "Xmodel-VLM",
+   "provisional": [],
+   "source": "survey",
+   "title": "Xmodel-VLM: A Simple Baseline for Multimodal Vision Language Model",
+   "topic": "compact-vlm",
+   "url": "",
+   "venue": ""
+  },
+  {
+   "abstract": "Vision-Language-Action (VLA) models have demonstrated strong multi-modal reasoning capabilities, enabling direct action generation from visual perception and language instructions in an end-to-end manner. However, their substantial computational cost poses a challenge for real-time robotic control, where rapid decision-making is essential. This paper introduces VLA-Cache, a training-free inference acceleration method that reduces computational overhead by adaptively caching and reusing static visual tokens across frames. Exploiting the temporal continuity in robotic manipulation, VLA-Cache identifies minimally changed tokens between adjacent frames and reuses their cached key-value representations, thereby circumventing redundant computations. Additionally, to maintain action precision, VLA-Cache selectively re-computes task-relevant tokens that are environmentally sensitive, ensuring the fidelity of critical visual information. To further optimize efficiency, we introduce a layer adaptive token reusing strategy that dynamically adjusts the reuse ratio based on attention concentration across decoder layers, prioritizing critical tokens for recomputation. Extensive experiments on two simulation platforms (LIBERO and SIMPLER) and a real-world robotic system demonstrate that VLA-Cache achieves up to 1.7x speedup in CUDA latency and a 15% increase in control frequency, with negligible loss on task success rate. The code and videos can be found at our project page: https://vla-cache.github.io.",
+   "arxiv": "2502.02175",
+   "authors": [
+    "Siyu Xu",
+    "Yunke Wang",
+    "Chenghao Xia",
+    "Dihao Zhu",
+    "Tao Huang",
+    "Chang Xu"
+   ],
+   "code": "",
+   "date": "2025-02-04",
+   "doi": "",
+   "key": "xu2025vlacache",
+   "labels": {
+    "Component (where)": [
+     "Connector and visual token budget"
+    ],
+    "Lifecycle (when)": [
+     "Post-training (training-free)"
+    ]
+   },
+   "name": "VLA-Cache",
+   "provisional": [
+    "Component (where)",
+    "Lifecycle (when)"
+   ],
+   "source": "survey",
+   "title": "VLA-Cache: Efficient Vision-Language-Action Manipulation via Adaptive Token Caching",
+   "topic": "vla-pruning",
+   "url": "",
+   "venue": "NeurIPS 2025"
+  },
+  {
+   "abstract": "The advent of Vision-Language-Action (VLA) models represents a significant leap for embodied intelligence, yet their immense computational demands critically hinder deployment on resource-constrained robotic platforms. Intuitively, low-bit quantization is a prevalent and preferred technique for large-scale model compression. However, we find that a systematic analysis of VLA model's quantization is fundamentally lacking. We argue that naively applying uniform-bit quantization from Large Language Models (LLMs) to robotics is flawed, as these methods prioritize passive data fidelity while ignoring how minor action deviations compound into catastrophic task failures. To bridge this gap, we introduce QVLA, the first action-centric quantization framework specifically designed for embodied control. In a sharp departure from the rigid, uniform-bit quantization of LLM-based methods, QVLA introduces a highly granular, channel-wise bit allocation strategy. Its core mechanism is to directly measure the final action-space sensitivity when quantizing each individual channel to various bit-widths. This process yields a precise, per-channel importance metric that guides a global optimization, which elegantly unifies quantization and pruning (0-bit) into a single, cohesive framework. Extensive evaluations on different baselines demonstrate the superiority of our approach. In the LIBERO, the quantization version of OpenVLA-OFT with our method requires only 29.2% of the original model's VRAM while maintaining 98.9% of its original performance and achieving a 1.49x speedup. This translates to a 22.6% performance improvement over the LLM-derived method SmoothQuant. Our work establishes a new, principled foundation for compressing VLA models in robotics, paving the way for deploying powerful, large-scale models on real-world hardware. Code will be released.",
+   "arxiv": "2602.03782",
+   "authors": [
+    "Yuhao Xu",
+    "Yantai Yang",
+    "Zhenyang Fan",
+    "Yufan Liu",
+    "Yuming Li",
+    "Bing Li",
+    "Zhipeng Zhang"
+   ],
+   "code": "",
+   "date": "2026-02-03",
+   "doi": "",
+   "key": "xu2026qvla",
+   "labels": {
+    "Component (where)": [
+     "Numerical precision"
+    ]
+   },
+   "name": "QVLA",
+   "provisional": [
+    "Component (where)"
+   ],
+   "source": "survey",
+   "title": "QVLA: Not All Channels Are Equal in Vision-Language-Action Model's Quantization",
+   "topic": "compact-vla",
+   "url": "",
+   "venue": ""
+  },
+  {
+   "abstract": "Vision-Language-Action (VLA) models, particularly diffusion-based architectures, demonstrate transformative potential for embodied intelligence but are severely hampered by high computational and memory demands stemming from extensive inherent and inference-time redundancies. While existing acceleration efforts often target isolated inefficiencies, such piecemeal solutions typically fail to holistically address the varied computational and memory bottlenecks across the entire VLA pipeline, thereby limiting practical deployability. We introduce EfficientVLA, a structured and training-free inference acceleration framework that systematically eliminates these barriers by cohesively exploiting multifaceted redundancies. EfficientVLA synergistically integrates three targeted strategies: (1) pruning of functionally inconsequential layers from the language module, guided by an analysis of inter-layer redundancies; (2) optimizing the visual processing pathway through a task-aware strategy that selects a compact, diverse set of visual tokens, balancing task-criticality with informational coverage; and (3) alleviating temporal computational redundancy within the iterative diffusion-based action head by strategically caching and reusing key intermediate features. We apply our method to a standard VLA model CogACT, yielding a 1.93X inference speedup and reduces FLOPs to 28.9%, with only a 0.6% success rate drop in the SIMPLER benchmark.",
+   "arxiv": "2506.10100",
+   "authors": [
+    "Yantai Yang",
+    "Yuhao Wang",
+    "Zichen Wen",
+    "Luo Zhongwei",
+    "Chang Zou",
+    "Zhipeng Zhang",
+    "Chuan Wen",
+    "Linfeng Zhang"
+   ],
+   "code": "",
+   "date": "2025-06-11",
+   "doi": "",
+   "key": "yang2025efficientvla",
+   "labels": {
+    "Lifecycle (when)": [
+     "Post-training (training-free)"
+    ]
+   },
+   "name": "EfficientVLA",
+   "provisional": [
+    "Lifecycle (when)"
+   ],
+   "source": "survey",
+   "title": "EfficientVLA: Training-Free Acceleration and Compression for Vision-Language-Action Models",
+   "topic": "vla-pruning",
+   "url": "",
+   "venue": ""
+  },
+  {
+   "abstract": "Vision-Language Models (VLMs) demand substantial computational resources during inference, largely due to the extensive visual input tokens for representing visual information. Previous studies have noted that visual tokens tend to receive less attention than text tokens, suggesting their lower importance during inference and potential for pruning. However, their methods encounter several challenges: reliance on greedy heuristic criteria for token importance and incompatibility with FlashAttention and KV cache. To address these issues, we introduce TopV, a compatible TOken Pruning with inference Time Optimization for fast and low-memory VLM, achieving efficient pruning without additional training or fine-tuning. Instead of relying on attention scores, we formulate token pruning as an optimization problem, accurately identifying important visual tokens while remaining compatible with FlashAttention. Additionally, since we only perform this pruning once during the prefilling stage, it effectively reduces KV cache size. Our optimization framework incorporates a visual-aware cost function considering factors such as Feature Similarity, Relative Spatial Distance, and Absolute Central Distance, to measure the importance of each source visual token, enabling effective pruning of low-importance tokens. Extensive experiments demonstrate that our method outperforms previous token pruning methods, validating the effectiveness and efficiency of our approach.",
+   "arxiv": "2503.18278",
+   "authors": [
+    "Cheng Yang",
+    "Yang Sui",
+    "Jinqi Xiao",
+    "Lingyi Huang",
+    "Yu Gong",
+    "Chendi Li",
+    "Jinghua Yan",
+    "Yu Bai",
+    "Ponnuswamy Sadayappan",
+    "Xia Hu",
+    "Bo Yuan"
+   ],
+   "code": "",
+   "date": "2025-03-24",
+   "doi": "10.1109/CVPR52734.2025.01844",
+   "key": "yang2025topv",
+   "labels": {
+    "Pruning Stage": [
+     "Intra-LLM"
+    ]
+   },
+   "name": "TopV",
+   "provisional": [],
+   "source": "survey",
+   "title": "TopV: Compatible Token Pruning with Inference Time Optimization for Fast and Low-Memory Multimodal Vision Language Model",
+   "topic": "image-pruning",
+   "url": "",
+   "venue": "CVPR 2025"
+  },
+  {
+   "abstract": "Recent advancements in vision-language models have enhanced performance by increasing the length of visual tokens, making them much longer than text tokens and significantly raising computational costs. However, we observe that the visual tokens generated by popular vision encoders, such as CLIP and SigLIP, contain significant redundancy. To address this, we introduce VisionZip, a simple yet effective method that selects a set of informative tokens for input to the language model, reducing visual token redundancy and improving efficiency while maintaining model performance. The proposed VisionZip can be widely applied to image and video understanding tasks and is well-suited for multi-turn dialogues in real-world scenarios, where previous methods tend to underperform. Experimental results show that VisionZip outperforms the previous state-of-the-art method by at least 5% performance gains across nearly all settings. Moreover, our method significantly enhances model inference speed, improving the prefilling time by 8x and enabling the LLaVA-Next 13B model to infer faster than the LLaVA-Next 7B model while achieving better results. Furthermore, we analyze the causes of this redundancy and encourage the community to focus on extracting better visual features rather than merely increasing token length. Our code is available at https://github.com/dvlab-research/VisionZip .",
+   "arxiv": "2412.04467",
+   "authors": [
+    "Senqiao Yang",
+    "Yukang Chen",
+    "Zhuotao Tian",
+    "Chengyao Wang",
+    "Jingyao Li",
+    "Bei Yu",
+    "Jiaya Jia"
+   ],
+   "code": "https://github.com/dvlab-research/VisionZip",
+   "date": "2024-12-05",
+   "doi": "10.1109/CVPR52734.2025.01843",
+   "key": "yang2025visionzip",
+   "labels": {
+    "Budget Allocation": [
+     "Fixed ratio"
+    ],
+    "Input Scope": [
+     "Single image"
+    ],
+    "Pruning Stage": [
+     "Vision encoder"
+    ],
+    "Query Conditioning": [
+     "Query-agnostic"
+    ],
+    "Reduction Operation": [
+     "Merge / compress"
+    ],
+    "Scoring Signal": [
+     "Attention-based"
+    ],
+    "Selection Objective": [
+     "Importance-based"
+    ]
+   },
+   "name": "VisionZip",
+   "provisional": [],
+   "source": "survey",
+   "title": "VisionZip: Longer is Better but Not Necessary in Vision Language Models",
+   "topic": "image-pruning",
+   "url": "",
+   "venue": "CVPR 2025"
+  },
+  {
+   "abstract": "Vision-Language-Action (VLA) models have shown remarkable success in robotic tasks like manipulation by fusing a language model's reasoning with a vision model's 3D understanding. However, their high computational cost remains a major obstacle for real-world applications that require real-time performance. We observe that the actions within a task have varying levels of importance: critical steps demand high precision, while less important ones can tolerate more variance. Leveraging this insight, we propose DySL-VLA, a novel framework that addresses computational cost by dynamically skipping VLA layers based on each action's importance. DySL-VLA categorizes its layers into two types: informative layers, which are consistently executed, and incremental layers, which can be selectively skipped. To intelligently skip layers without sacrificing accuracy, we invent a prior-post skipping guidance mechanism to determine when to initiate layer-skipping. We also propose a skip-aware two-stage knowledge distillation algorithm to efficiently train a standard VLA into a DySL-VLA. Our experiments indicate that DySL-VLA achieves 2.1% improvement in success length over Deer-VLA on the Calvin dataset, while simultaneously reducing trainable parameters by a factor of 85.7 and providing a 3.75x speedup relative to the RoboFlamingo baseline at iso-accuracy. Our code is available on https://github.com/PKU-SEC-Lab/DYSL_VLA.",
+   "arxiv": "2602.22896",
+   "authors": [
+    "Zebin Yang",
+    "Yijiahao Qi",
+    "Tong Xie",
+    "Bo Yu",
+    "Shaoshan Liu",
+    "Meng Li"
+   ],
+   "code": "https://github.com/PKU-SEC-Lab/DYSL_VLA",
+   "date": "2026-02-26",
+   "doi": "",
+   "key": "yang2026dysl",
+   "labels": {
+    "Component (where)": [
+     "Language backbone"
+    ]
+   },
+   "name": "DySL-VLA",
+   "provisional": [
+    "Component (where)"
+   ],
+   "source": "survey",
+   "title": "DySL-VLA: Efficient Vision-Language-Action Model Inference via Dynamic-Static Layer-Skipping for Robot Manipulation",
+   "topic": "compact-vla",
+   "url": "",
+   "venue": ""
+  },
+  {
+   "abstract": "Large Vision Language Models (LVLMs) have achieved significant success across multi-modal tasks. However, the computational cost of processing long visual tokens can be prohibitively expensive on resource-limited devices. Previous methods have identified redundancy in visual tokens within the Large Language Model (LLM) decoder layers and have mitigated this by pruning tokens using a pre-defined or fixed ratio, thereby reducing computational overhead. Nonetheless, we observe that the impact of pruning ratio varies across different LLM layers and instances (image-prompt pairs). Therefore, it is essential to develop a layer-wise and instance-wise vision token pruning strategy to balance computational cost and model performance effectively. We propose ATP-LLaVA, a novel approach that adaptively determines instance-specific token pruning ratios for each LLM layer. Specifically, we introduce an Adaptive Token Pruning (ATP) module, which computes the importance score and pruning threshold based on input instance adaptively. The ATP module can be seamlessly integrated between any two LLM layers with negligible computational overhead. Additionally, we develop a Spatial Augmented Pruning (SAP) strategy that prunes visual tokens with both token redundancy and spatial modeling perspectives. Our approach reduces the average token count by 75% while maintaining performance, with only a minimal 1.9% degradation across seven widely used benchmarks. The project page can be accessed via https://yxxxb.github.io/ATP-LLaVA-page/.",
+   "arxiv": "2412.00447",
+   "authors": [
+    "Xubing Ye",
+    "Yukang Gan",
+    "Yixiao Ge",
+    "Xiao-Ping Zhang",
+    "Yansong Tang"
+   ],
+   "code": "",
+   "date": "2024-11-30",
+   "doi": "10.1109/CVPR52734.2025.02325",
+   "key": "ye2025atpllava",
+   "labels": {
+    "Budget Allocation": [
+     "Adaptive (input-dependent)"
+    ],
+    "Pruning Stage": [
+     "Intra-LLM"
+    ],
+    "Scoring Signal": [
+     "Learned predictor"
+    ],
+    "Selection Objective": [
+     "Importance-based"
+    ]
+   },
+   "name": "ATP-LLaVA",
+   "provisional": [],
+   "source": "survey",
+   "title": "ATP-LLaVA: Adaptive Token Pruning for Large Vision Language Models",
+   "topic": "image-pruning",
+   "url": "",
+   "venue": "CVPR 2025"
+  },
+  {
+   "abstract": "Recent progress in Multimodal Large Language Models(MLLMs) often use large image tokens to compensate the visual shortcoming of MLLMs, which not only exhibits obvious redundancy but also greatly exacerbates the already high computation. Token pruning is an effective solution for speeding up MLLMs, but when and how to drop tokens still remains a challenge. In this paper, we propose a novel and training-free approach for the effective visual token pruning of MLLMs, termed FitPrune, which can quickly produce a complete pruning recipe for MLLMs according to a pre-defined budget. Specifically, FitPrune considers token pruning as a statistical problem of MLLM and its objective is to find out an optimal pruning scheme that can minimize the divergence of the attention distributions before and after pruning. In practice, FitPrune can be quickly accomplished based on the attention statistics from a small batch of inference data, avoiding the expensive trials of MLLMs. According to the pruning recipe, an MLLM can directly remove the redundant visual tokens of different examples during inference. To validate FitPrune, we apply it to a set of recent MLLMs, including LLaVA-1.5, LLaVA-HR and LLaVA-NEXT, and conduct extensive experiments on a set of benchmarks. The experimental results show that our FitPrune can not only reduce the computational complexity to a large extent, while retaining high performance, e.g., -54.9% FLOPs for LLaVA-NEXT with only 0.5% accuracy drop. Notably, the pruning recipe can be obtained in about 5 minutes. Our code is available at https://github.com/ywh187/FitPrune.",
+   "arxiv": "2409.10197",
+   "authors": [
+    "Weihao Ye",
+    "Qiong Wu",
+    "Wenhao Lin",
+    "Yiyi Zhou"
+   ],
+   "code": "https://github.com/ywh187/FitPrune",
+   "date": "2024-09-16",
+   "doi": "10.1609/aaai.v39i21.34366",
+   "key": "ye2025fitprune",
+   "labels": {
+    "Budget Allocation": [
+     "Progressive (layer-wise)"
+    ],
+    "Pruning Stage": [
+     "Intra-LLM"
+    ],
+    "Reduction Operation": [
+     "Drop"
+    ],
+    "Scoring Signal": [
+     "Attention-based"
+    ],
+    "Selection Objective": [
+     "Importance-based"
+    ]
+   },
+   "name": "FitPrune",
+   "provisional": [],
+   "source": "survey",
+   "title": "Fit and Prune: Fast and Training-free Visual Token Pruning for Multi-modal Large Language Models",
+   "topic": "image-pruning",
+   "url": "",
+   "venue": "AAAI 2025"
+  },
+  {
+   "abstract": "Vision-Language Models (VLMs) have achieved remarkable success in various multi-modal tasks, but they are often bottlenecked by the limited context window and high computational cost of processing high-resolution image inputs and videos. Vision compression can alleviate this problem by reducing the vision token count. Previous approaches compress vision tokens with external modules and force LLMs to understand the compressed ones, leading to visual information loss. However, the LLMs' understanding paradigm of vision tokens is not fully utilised in the compression learning process. We propose VoCo-LLaMA, the first approach to compress vision tokens using LLMs. By introducing Vision Compression tokens during the vision instruction tuning phase and leveraging attention distillation, our method distill how LLMs comprehend vision tokens into their processing of VoCo tokens. VoCo-LLaMA facilitates effective vision compression and improves the computational efficiency during the inference stage. Specifically, our method achieves minimal performance loss with a compression ratio of 576×, resulting in up to 94.8% fewer FLOPs and 69.6% acceleration in inference time. Furthermore, through continuous training using time-series compressed token sequences of video frames, VoCo-LLaMA demonstrates the ability to understand temporal correlations, outperforming previous methods on popular video question-answering benchmarks. Our approach presents a promising way to unlock the full potential of VLMs' contextual window, enabling more scalable multi-modal applications. The project page, along with the associated code, can be accessed via https://yxxxb.github.io/VoCo-LLaMA-page/.",
+   "arxiv": "2406.12275",
+   "authors": [
+    "Xubing Ye",
+    "Yukang Gan",
+    "Xiaoke Huang",
+    "Yixiao Ge",
+    "Yansong Tang"
+   ],
+   "code": "",
+   "date": "2024-06-18",
+   "doi": "10.1109/CVPR52734.2025.02777",
+   "key": "ye2025voco",
+   "labels": {
+    "Component (where)": [
+     "Connector and visual token budget"
+    ]
+   },
+   "name": "VoCo-LLaMA",
+   "provisional": [],
+   "source": "survey",
+   "title": "VoCo-LLaMA: Towards Vision Compression with Large Language Models",
+   "topic": "token-compression",
+   "url": "",
+   "venue": "CVPR 2025"
+  },
+  {
+   "abstract": "In recent years, multimodal large language models (MLLMs) such as GPT-4V have demonstrated remarkable advancements, excelling in a variety of vision-language tasks. Despite their prowess, the closed-source nature and computational demands of such models limit their accessibility and applicability. This study introduces TinyGPT-V, a novel open-source MLLM, designed for efficient training and inference across various vision-language tasks, including image captioning (IC) and visual question answering (VQA). Leveraging a compact yet powerful architecture, TinyGPT-V integrates the Phi-2 language model with pre-trained vision encoders, utilizing a unique mapping module for visual and linguistic information fusion. With a training regimen optimized for small backbones and employing a diverse dataset amalgam, TinyGPT-V requires significantly lower computational resources 24GB for training and as little as 8GB for inference without compromising on performance. Our experiments demonstrate that TinyGPT-V, with its language model 2.8 billion parameters, achieves comparable results in VQA and image inference tasks to its larger counterparts while being uniquely suited for deployment on resource-constrained devices through innovative quantization techniques. This work not only paves the way for more accessible and efficient MLLMs but also underscores the potential of smaller, optimized models in bridging the gap between high performance and computational efficiency in real-world applications. Additionally, this paper introduces a new approach to multimodal large language models using smaller backbones. Our code and training weights are available in the supplementary material.",
+   "arxiv": "2312.16862",
+   "authors": [
+    "Zhengqing Yuan",
+    "Zhaoxu Li",
+    "Weiran Huang",
+    "Yanfang Ye",
+    "Lichao Sun"
+   ],
+   "code": "",
+   "date": "2023-12-28",
+   "doi": "",
+   "key": "yuan2023tinygpt",
+   "labels": {
+    "Component (where)": [
+     "Language backbone"
+    ],
+    "Lifecycle (when)": [
+     "Design-time (native or assembled)"
+    ],
+    "Scale": [
+     "1--3B"
+    ]
+   },
+   "name": "TinyGPT-V",
+   "provisional": [],
+   "source": "survey",
+   "title": "TinyGPT-V: Efficient Multimodal Large Language Model via Small Backbones",
+   "topic": "compact-vlm",
+   "url": "",
+   "venue": "ICML Workshop"
+  },
+  {
+   "abstract": "MLLMs have demonstrated remarkable comprehension and reasoning capabilities with complex language and visual data. These advances have spurred the vision of establishing a generalist robotic MLLM proficient in understanding complex human instructions and accomplishing various embodied tasks. However, developing MLLMs for real-world robots is challenging due to the typically limited computation and memory capacities available on robotic platforms. In contrast, the inference of MLLMs involves storing billions of parameters and performing tremendous computation, imposing significant hardware demands. In our paper, we propose a Dynamic Early-Exit Framework for Robotic Vision-Language-Action Model (DeeR-VLA, or simply DeeR) that automatically adjusts the size of the activated MLLM based on each situation at hand. The approach leverages a multi-exit architecture in MLLMs, which allows the model to terminate processing once a proper size of the model has been activated for a specific situation, thus avoiding further redundant computation. Additionally, we develop novel algorithms that establish early-termination criteria for DeeR, conditioned on predefined demands such as average computational cost (i.e., power consumption), as well as peak computational consumption (i.e., latency) and GPU memory usage. These enhancements ensure that DeeR operates efficiently under varying resource constraints while maintaining competitive performance. On the CALVIN robot manipulation benchmark, DeeR demonstrates significant reductions in computational costs of LLM by 5.2-6.5x and GPU memory of LLM by 2-6x without compromising performance. Code and checkpoints are available at https://github.com/yueyang130/DeeR-VLA.",
+   "arxiv": "2411.02359",
+   "authors": [
+    "Yang Yue",
+    "Yulin Wang",
+    "Bingyi Kang",
+    "Yizeng Han",
+    "Shenzhi Wang",
+    "Shiji Song",
+    "Jiashi Feng",
+    "Gao Huang"
+   ],
+   "code": "https://github.com/yueyang130/DeeR-VLA",
+   "date": "2024-11-04",
+   "doi": "",
+   "key": "yue2024deervla",
+   "labels": {
+    "Component (where)": [
+     "Language backbone"
+    ]
+   },
+   "name": "DeeR-VLA",
+   "provisional": [
+    "Component (where)"
+   ],
+   "source": "survey",
+   "title": "DeeR-VLA: Dynamic Inference of Multimodal Large Language Models for Efficient Robot Execution",
+   "topic": "compact-vla",
+   "url": "",
+   "venue": ""
+  },
+  {
+   "abstract": "Visual token compression is critical for Large Vision-Language Models (LVLMs) to efficiently process high-resolution inputs. Existing methods that typically adopt fixed compression ratios cannot adapt to scenes of varying complexity, often causing imprecise pruning that discards informative visual tokens and results in degraded model performance. To address this issue, we introduce a dynamic pruning framework, GlimpsePrune, inspired by human cognition. It takes a data-driven ”glimpse” and prunes irrelevant visual tokens in a single forward pass before answer generation. This approach prunes 92.6% of visual tokens while on average fully retaining the baseline performance on free-form VQA tasks. The reduced computational cost also enables more effective fine-tuning: an enhanced GlimpsePrune+ achieves 110% of the baseline performance while maintaining a similarly high pruning rate. Our work paves a new way for building more powerful and efficient LVLMs.",
+   "arxiv": "2508.01548",
+   "authors": [
+    "Quan-Sheng Zeng",
+    "Yunheng Li",
+    "Qilong Wang",
+    "Peng-Tao Jiang",
+    "Zuxuan Wu",
+    "Ming-Ming Cheng",
+    "Qibin Hou"
+   ],
+   "code": "https://github.com/HVision-NKU/GlimpsePrune",
+   "date": "2025-08-03",
+   "doi": "10.1109/TCSVT.2026.3702147",
+   "key": "zeng2026glimpseprune",
+   "labels": {
+    "Budget Allocation": [
+     "Adaptive (input-dependent)"
+    ]
+   },
+   "name": "GlimpsePrune",
+   "provisional": [
+    "Budget Allocation"
+   ],
+   "source": "survey",
+   "title": "A Glimpse to Compress: Dynamic Visual Token Pruning for Large Vision-Language Models",
+   "topic": "image-pruning",
+   "url": "",
+   "venue": "IEEE TCSVT 2026"
+  },
+  {
+   "abstract": "Large vision-language models (LVLMs) generally contain significantly more visual tokens than their textual counterparts, resulting in a considerable computational burden. Recent efforts have been made to tackle this issue by pruning visual tokens early within the language model. Most existing works use attention scores between text and visual tokens to assess the importance of visual tokens. However, in this study, we first analyze the text-visual attention in the language model and find that this score is not an ideal indicator for token pruning. Based on the analysis, We propose VisPruner, a plug-and-play method that utilizes visual cues for more effective token pruning in LVLMs. Specifically, we first use visual attention to select a limited number of significant tokens. Then, we remove duplicate tokens from the remaining ones based on their similarity. By retaining diverse tokens alongside the initially selected important tokens, we maximally preserve the visual information of the input image. Experimental results demonstrate that our VisPruner sustains strong performance across various VLM architectures and reduction ratios, significantly outperforming existing methods based on text-visual attention. Notably, without any training, VisPruner can reduce the FLOPs of LLaVA-1.5-7B by 91% and inference latency by 75%, while maintaining comparable performance. Our code is available at https://github.com/Theia-4869/VisPruner.",
+   "arxiv": "2412.01818",
+   "authors": [
+    "Qizhe Zhang",
+    "Aosong Cheng",
+    "Ming Lu",
+    "Renrui Zhang",
+    "Zhiyong Zhuo",
+    "Jiajun Cao",
+    "Shaobo Guo",
+    "Qi She",
+    "Shanghang Zhang"
+   ],
+   "code": "https://github.com/Theia-4869/VisPruner",
+   "date": "2024-12-02",
+   "doi": "",
+   "key": "zhang2024fastervlm",
+   "labels": {
+    "Budget Allocation": [
+     "Fixed ratio"
+    ],
+    "Input Scope": [
+     "Single image"
+    ],
+    "Pruning Stage": [
+     "Vision encoder"
+    ],
+    "Query Conditioning": [
+     "Query-agnostic"
+    ],
+    "Reduction Operation": [
+     "Drop"
+    ],
+    "Scoring Signal": [
+     "Attention-based"
+    ],
+    "Selection Objective": [
+     "Importance-based"
+    ]
+   },
+   "name": "FasterVLM",
+   "provisional": [],
+   "source": "survey",
+   "title": "[CLS] Attention is All You Need for Training-Free Visual Token Pruning: Make VLM Inference Faster",
+   "topic": "image-pruning",
+   "url": "",
+   "venue": ""
+  },
+  {
+   "abstract": "In multimodal large language models (MLLMs), the length of input visual tokens is often significantly greater than that of their textual counterparts, leading to a high inference cost. Many works aim to address this issue by removing redundant visual tokens. However, current approaches either rely on attention-based pruning, which retains numerous duplicate tokens, or use similarity-based pruning, overlooking the instruction relevance, consequently causing suboptimal performance. In this paper, we go beyond attention or similarity by proposing a novel visual token pruning method named CDPruner, which maximizes the conditional diversity of retained tokens. We first define the conditional similarity between visual tokens conditioned on the instruction, and then reformulate the token pruning problem with determinantal point process (DPP) to maximize the conditional diversity of the selected subset. The proposed CDPruner is training-free and model-agnostic, allowing easy application to various MLLMs. Extensive experiments across diverse MLLMs show that CDPruner establishes new state-of-the-art on various vision-language benchmarks. By maximizing conditional diversity through DPP, the selected subset better represents the input images while closely adhering to user instructions, thereby preserving strong performance even with high reduction ratios. When applied to LLaVA, CDPruner reduces FLOPs by 95% and CUDA latency by 78%, while maintaining 94% of the original accuracy. Our code is available at https://github.com/Theia-4869/CDPruner.",
+   "arxiv": "2506.10967",
+   "authors": [
+    "Qizhe Zhang",
+    "Mengzhen Liu",
+    "Lichen Li",
+    "Ming Lu",
+    "Yuan Zhang",
+    "Junwen Pan",
+    "Qi She",
+    "Shanghang Zhang"
+   ],
+   "code": "https://github.com/Theia-4869/CDPruner",
+   "date": "2025-06-12",
+   "doi": "10.52202/085713-0855",
+   "key": "zhang2025cdpruner",
+   "labels": {
+    "Pruning Stage": [
+     "Projector / Pre-LLM"
+    ],
+    "Query Conditioning": [
+     "Query-aware"
+    ],
+    "Reduction Operation": [
+     "Drop"
+    ],
+    "Scoring Signal": [
+     "Feature similarity / geometry"
+    ],
+    "Selection Objective": [
+     "Importance--diversity hybrid"
+    ]
+   },
+   "name": "CDPruner",
+   "provisional": [],
+   "source": "survey",
+   "title": "Beyond Attention or Similarity: Maximizing Conditional Diversity for Token Pruning in MLLMs",
+   "topic": "image-pruning",
+   "url": "",
+   "venue": "NeurIPS 2025"
+  },
+  {
+   "abstract": "The advent of real-time large multimodal models (LMMs) like GPT-4o has sparked considerable interest in efficient LMMs. LMM frameworks typically encode visual inputs into vision tokens (continuous representations) and integrate them and textual instructions into the context of large language models (LLMs), where large-scale parameters and numerous context tokens (predominantly vision tokens) result in substantial computational overhead. Previous efforts towards efficient LMMs always focus on replacing the LLM backbone with smaller models, while neglecting the crucial issue of token quantity. In this paper, we introduce LLaVA-Mini, an efficient LMM with minimal vision tokens. To achieve a high compression ratio of vision tokens while preserving visual information, we first analyze how LMMs understand vision tokens and find that most vision tokens only play a crucial role in the early layers of LLM backbone, where they mainly fuse visual information into text tokens. Building on this finding, LLaVA-Mini introduces modality pre-fusion to fuse visual information into text tokens in advance, thereby facilitating the extreme compression of vision tokens fed to LLM backbone into one token. LLaVA-Mini is a unified large multimodal model that can support the understanding of images, high-resolution images, and videos in an efficient manner. Experiments across 11 image-based and 7 video-based benchmarks demonstrate that LLaVA-Mini outperforms LLaVA-v1.5 with just 1 vision token instead of 576. Efficiency analyses reveal that LLaVA-Mini can reduce FLOPs by 77%, deliver low-latency responses within 40 milliseconds, and process over 10,000 frames of video on the GPU hardware with 24GB of memory.",
+   "arxiv": "2501.03895",
+   "authors": [
+    "Shaolei Zhang",
+    "Qingkai Fang",
+    "Zhe Yang",
+    "Yang Feng"
+   ],
+   "code": "https://github.com/ictnlp/LLaVA-Mini",
+   "date": "2025-01-07",
+   "doi": "",
+   "key": "zhang2025llava",
+   "labels": {
+    "Component (where)": [
+     "Connector and visual token budget"
+    ]
+   },
+   "name": "LLaVA-Mini",
+   "provisional": [],
+   "source": "survey",
+   "title": "LLaVA-Mini: Efficient Image and Video Large Multimodal Models with One Vision Token",
+   "topic": "token-compression",
+   "url": "",
+   "venue": "ICLR 2025"
+  },
+  {
+   "abstract": "In vision-language models (VLMs), visual tokens usually bear a significant amount of computational overhead despite sparsity of information in them when compared to text tokens. To address this, most existing methods learn a network to prune redundant visual tokens using certain training data. Differently, we propose a text-guided training-free token optimization mechanism dubbed SparseVLM that eliminates the need of extra parameters or fine-tuning costs. Given that visual tokens complement text tokens in VLM's linguistic reasoning, we select relevant text tokens to rate the significance of visual tokens using self-attention matrices and, then, prune visual tokens using the proposed strategy to maximize sparsity while retaining information. In particular, we introduce a rank-based strategy to adaptively determine the sparsification ratio for each layer, alongside a token recycling method that compresses pruned tokens into more compact representations. Experimental results show that SparseVLM increases the efficiency of various VLMs in a number of image and video understanding tasks. For example, LLaVA when equipped with SparseVLM achieves 54% reduction in FLOPs, 37% decrease in CUDA latency while maintaining 97% of its original accuracy. Our code is available at https://github.com/Gumpest/SparseVLMs.",
+   "arxiv": "2410.04417",
+   "authors": [
+    "Yuan Zhang",
+    "Chun-Kai Fan",
+    "Junpeng Ma",
+    "Wenzhao Zheng",
+    "Tao Huang",
+    "Kuan Cheng",
+    "Denis Gudovskiy",
+    "Tomoyuki Okuno",
+    "Yohei Nakata",
+    "Kurt Keutzer",
+    "Shanghang Zhang"
+   ],
+   "code": "https://github.com/Gumpest/SparseVLMs",
+   "date": "2024-10-06",
+   "doi": "",
+   "key": "zhang2025sparsevlm",
+   "labels": {
+    "Pruning Stage": [
+     "Intra-LLM"
+    ],
+    "Query Conditioning": [
+     "Query-aware"
+    ],
+    "Reduction Operation": [
+     "Merge / compress"
+    ],
+    "Scoring Signal": [
+     "Attention-based"
+    ],
+    "Selection Objective": [
+     "Importance-based"
+    ]
+   },
+   "name": "SparseVLM",
+   "provisional": [],
+   "source": "survey",
+   "title": "SparseVLM: Visual Token Sparsification for Efficient Vision-Language Model Inference",
+   "topic": "image-pruning",
+   "url": "",
+   "venue": "ICML 2025"
+  },
+  {
+   "abstract": "Large vision-language models (LVLMs) generally contain significantly more visual tokens than their textual counterparts, resulting in a considerable computational burden. Recent efforts have been made to tackle this issue by pruning visual tokens early within the language model. Most existing works use attention scores between text and visual tokens to assess the importance of visual tokens. However, in this study, we first analyze the text-visual attention in the language model and find that this score is not an ideal indicator for token pruning. Based on the analysis, We propose VisPruner, a plug-and-play method that utilizes visual cues for more effective token pruning in LVLMs. Specifically, we first use visual attention to select a limited number of significant tokens. Then, we remove duplicate tokens from the remaining ones based on their similarity. By retaining diverse tokens alongside the initially selected important tokens, we maximally preserve the visual information of the input image. Experimental results demonstrate that our VisPruner sustains strong performance across various VLM architectures and reduction ratios, significantly outperforming existing methods based on text-visual attention. Notably, without any training, VisPruner can reduce the FLOPs of LLaVA-1.5-7B by 91% and inference latency by 75%, while maintaining comparable performance. Our code is available at https://github.com/Theia-4869/VisPruner.",
+   "arxiv": "2412.01818",
+   "authors": [
+    "Qizhe Zhang",
+    "Aosong Cheng",
+    "Ming Lu",
+    "Renrui Zhang",
+    "Zhiyong Zhuo",
+    "Jiajun Cao",
+    "Shaobo Guo",
+    "Qi She",
+    "Shanghang Zhang"
+   ],
+   "code": "https://github.com/Theia-4869/VisPruner",
+   "date": "2024-12-02",
+   "doi": "10.1109/ICCV51701.2025.01939",
+   "key": "zhang2025vispruner",
+   "labels": {
+    "Pruning Stage": [
+     "Vision encoder"
+    ],
+    "Query Conditioning": [
+     "Query-agnostic"
+    ],
+    "Reduction Operation": [
+     "Drop"
+    ],
+    "Scoring Signal": [
+     "Attention-based",
+     "Feature similarity / geometry"
+    ],
+    "Selection Objective": [
+     "Importance--diversity hybrid"
+    ]
+   },
+   "name": "VisPruner",
+   "provisional": [],
+   "source": "survey",
+   "title": "Beyond Text-Visual Attention: Exploiting Visual Cues for Effective Token Pruning in VLMs",
+   "topic": "image-pruning",
+   "url": "",
+   "venue": "ICCV 2025"
+  },
+  {
+   "abstract": "With the growing demand for processing multiple image sequences in real-world applications, various visual token pruning methods have emerged to mitigate the computational and context length constraints faced by Large Vision Language Models (LVLMs). However, most existing pruning approaches rely on static strategies that struggle to adapt across different architectural LVLMs and multi-image scenarios, and are additionally constrained by their dependence on attention computations that are incompatible with efficient techniques like FlashAttention. To address these limitations, we propose a training-free, Adaptive Visual Token Pruning (AVTP) framework, applicable to diverse LVLM architectures. We strategically determine pruning layers based on empirical analysis of visual attention distributions across various LVLMs, and implement adaptive pruning ratios in multi-image contexts where images of higher importance retain proportionally more tokens. We conduct extensive experiments across different LVLMs to demonstrate the effectiveness and robustness of AVTP. Specifically, Qwen3VL-8B achieves 2 times inference speedup while maintaining 96.1% of its original accuracy on multiple multi-image benchmarks, InternVL3.5-8B retains 94.1% accuracy, and LLaVA-OV-7B even exceeds its original baseline performance. Our code is available at \\hrefhttps://github.com/zry13/AVTPthis link.",
+   "arxiv": "2608.26806",
+   "authors": [
+    "Rongyang Zhang",
+    "Chengqiang Lu",
+    "Cong Li",
+    "Hongchao Gu",
+    "Tingjia Shen",
+    "Xuyang Zhi",
+    "Qimeng Wang",
+    "Yan Gao",
+    "Yi Wu",
+    "Yao Hu",
+    "Hao Wang",
+    "Enhong Chen"
+   ],
+   "code": "https://github.com/zry13/AVTP",
+   "date": "2026-08-27",
+   "doi": "",
+   "key": "zhang2026avtp",
+   "labels": {
+    "Input Scope": [
+     "Multi-image"
+    ]
+   },
+   "name": "Multi-Image Pruning",
+   "provisional": [
+    "Input Scope"
+   ],
+   "source": "survey",
+   "title": "Multi-Image Visual Token Pruning in Large Visual Language Models",
+   "topic": "image-pruning",
+   "url": "",
+   "venue": "Findings of EMNLP 2026"
+  },
+  {
+   "abstract": "Vision-language-action (VLA) models unify perception, language, and control for embodied agents but face significant challenges in practical deployment due to rapidly increasing compute and memory demands, especially as models scale to longer horizons and larger backbones. To address these bottlenecks, we introduce QuantVLA, a training-free post-training quantization (PTQ) framework that, to our knowledge, is the first PTQ approach for VLA systems and the first to successfully quantize a diffusion transformer (DiT) action head. QuantVLA incorporates three scale-calibrated components: (1) a selective quantization layout that integerizes all linear layers in both the language backbone and the DiT while keeping attention projections in floating point to preserve the original operator schedule; (2) attention temperature matching, a lightweight per-head scaling mechanism that stabilizes attention logits and is folded into the dequantization scales at inference; and (3) output head balancing, a per-layer residual interface calibration that mitigates post-projection energy drift. The framework requires no additional training, uses only a small unlabeled calibration buffer, and supports integer kernels for low-bit weights and activations while leaving the architecture unchanged. Across representative VLA models on LIBERO, QuantVLA exceeds the task success rates of full-precision baselines, achieves about 70% relative memory savings on the quantized components, providing a practical pathway toward scalable low-bit embodied intelligence under strict compute, memory, and power constraints.",
+   "arxiv": "2602.20309",
+   "authors": [
+    "Jingxuan Zhang",
+    "Yunta Hsieh",
+    "Zhongwei Wan",
+    "Haokun Lin",
+    "Xin Wang",
+    "Ziqi Wang",
+    "Yingtie Lei",
+    "Mi Zhang"
+   ],
+   "code": "",
+   "date": "2026-02-23",
+   "doi": "",
+   "key": "zhang2026quantvla",
+   "labels": {
+    "Component (where)": [
+     "Numerical precision"
+    ]
+   },
+   "name": "QuantVLA",
+   "provisional": [
+    "Component (where)"
+   ],
+   "source": "survey",
+   "title": "QuantVLA: Scale-Calibrated Post-Training Quantization for Vision-Language-Action Models",
+   "topic": "compact-vla",
+   "url": "",
+   "venue": ""
+  },
+  {
+   "abstract": "Recent Large Vision-Language Models (LVLMs) have advanced multi-modal understanding by incorporating finer-grained visual perception and encoding. However, such methods incur significant computational costs due to longer visual token sequences, posing challenges for real-time deployment. To mitigate this, prior studies have explored pruning unimportant visual tokens either at the output layer of the visual encoder or at the early layers of the language model. In this work, we revisit these design choices and reassess their effectiveness through comprehensive empirical studies of how visual tokens are processed throughout the visual encoding and language decoding stages. Guided by these insights, we propose VScan, a two-stage visual token reduction framework that addresses token redundancy by: (1) integrating complementary global and local scans with token merging during visual encoding, and (2) introducing pruning at intermediate layers of the language model. Extensive experimental results across four LVLMs validate the effectiveness of VScan in accelerating inference and demonstrate its superior performance over current state-of-the-arts on sixteen benchmarks. Notably, when applied to LLaVA-NeXT-7B, VScan achieves a 2.91× speedup in prefilling and a 10× reduction in FLOPs, while retaining 95.4% of the original performance. Code is available at https://github.com/Tencent/SelfEvolvingAgent/tree/main/VScan.",
+   "arxiv": "2505.22654",
+   "authors": [
+    "Ce Zhang",
+    "Kaixin Ma",
+    "Tianqing Fang",
+    "Wenhao Yu",
+    "Hongming Zhang",
+    "Zhisong Zhang",
+    "Haitao Mi",
+    "Dong Yu"
+   ],
+   "code": "https://github.com/Tencent/SelfEvolvingAgent",
+   "date": "2025-05-28",
+   "doi": "",
+   "key": "zhang2026vscan",
+   "labels": {
+    "Pruning Stage": [
+     "Multi-stage"
+    ],
+    "Query Conditioning": [
+     "Hybrid (agnostic + query-guided)"
+    ]
+   },
+   "name": "VScan",
+   "provisional": [],
+   "source": "survey",
+   "title": "VScan: Rethinking Visual Token Reduction for Efficient Large Vision-Language Models",
+   "topic": "image-pruning",
+   "url": "https://openreview.net/forum?id=KZYhyilFnt",
+   "venue": "TMLR 2026"
+  },
+  {
+   "abstract": "We introduce InternVL3, a significant advancement in the InternVL series featuring a native multimodal pre-training paradigm. Rather than adapting a text-only large language model (LLM) into a multimodal large language model (MLLM) that supports visual inputs, InternVL3 jointly acquires multimodal and linguistic capabilities from both diverse multimodal data and pure-text corpora during a single pre-training stage. This unified training paradigm effectively addresses the complexities and alignment challenges commonly encountered in conventional post-hoc training pipelines for MLLMs. To further improve performance and scalability, InternVL3 incorporates variable visual position encoding (V2PE) to support extended multimodal contexts, employs advanced post-training techniques such as supervised fine-tuning (SFT) and mixed preference optimization (MPO), and adopts test-time scaling strategies alongside an optimized training infrastructure. Extensive empirical evaluations demonstrate that InternVL3 delivers superior performance across a wide range of multi-modal tasks. In particular, InternVL3-78B achieves a score of 72.2 on the MMMU benchmark, setting a new state-of-the-art among open-source MLLMs. Its capabilities remain highly competitive with leading proprietary models, including ChatGPT-4o, Claude 3.5 Sonnet, and Gemini 2.5 Pro, while also maintaining strong pure-language proficiency. In pursuit of open-science principles, we will publicly release both the training data and model weights to foster further research and development in next-generation MLLMs.",
+   "arxiv": "2504.10479",
+   "authors": [
+    "Jinguo Zhu",
+    "Weiyun Wang",
+    "Zhe Chen",
+    "Zhaoyang Liu",
+    "Shenglong Ye",
+    "Lixin Gu",
+    "Hao Tian",
+    "Yuchen Duan",
+    "Weijie Su",
+    "Jie Shao",
+    "Zhangwei Gao",
+    "Erfei Cui",
+    "Xuehui Wang",
+    "Yue Cao",
+    "Yangzhou Liu",
+    "Xingguang Wei",
+    "Hongjie Zhang",
+    "Haomin Wang",
+    "Weiye Xu",
+    "Hao Li",
+    "Jiahao Wang",
+    "Nianchen Deng",
+    "Songze Li",
+    "Yinan He",
+    "Tan Jiang",
+    "Jiapeng Luo",
+    "Yi Wang",
+    "Conghui He",
+    "Botian Shi",
+    "Xingcheng Zhang",
+    "Wenqi Shao",
+    "Junjun He",
+    "Yingtong Xiong",
+    "Wenwen Qu",
+    "Peng Sun",
+    "Penglong Jiao",
+    "Han Lv",
+    "Lijun Wu",
+    "Kaipeng Zhang",
+    "Huipeng Deng",
+    "Jiaye Ge",
+    "Kai Chen",
+    "Limin Wang",
+    "Min Dou",
+    "Lewei Lu",
+    "Xizhou Zhu",
+    "Tong Lu",
+    "Dahua Lin",
+    "Yu Qiao",
+    "Jifeng Dai",
+    "Wenhai Wang"
+   ],
+   "code": "",
+   "date": "2025-04-14",
+   "doi": "",
+   "key": "zhu2025internvl3",
+   "labels": {
+    "Scale": [
+     "1--3B"
+    ]
+   },
+   "name": "InternVL3",
+   "provisional": [
+    "Scale"
+   ],
+   "source": "survey",
+   "title": "InternVL3: Exploring Advanced Training and Test-Time Recipes for Open-Source Multimodal Models",
+   "topic": "compact-vlm",
+   "url": "",
+   "venue": ""
+  },
+  {
+   "abstract": "Multimodal Large Language Models (MLLMs) encounter significant computational and memory bottlenecks from the massive number of visual tokens generated by high-resolution images or multi-image inputs. Previous token compression techniques are often constrained by heuristic rules that risk discarding critical information. They may suffer from biases, such as attention sinks, that lead to sharp performance drops under aggressive compression ratios. To address these limitations, we reformulate token compression as a lightweight plug-and-play framework and turn it into an end-to-end learnable decision process. Specifically, we propose VisionSelector, a scorer module decoupled from the MLLM backbone that incorporates a differentiable Top-K mechanism and a curriculum annealing strategy to bridge the training-inference gap, enabling efficient and adaptive token selection across various compression rates. Remarkably lightweight with only 12.85M trainable parameters, VisionSelector demonstrates generalization across various compression rates and adaptively identifies critical tokens. This leads to superior performance across the evaluated compression budgets, evidenced by preserving 100% performance on MME with a 30% retention budget, outperforming representative heuristic baselines by 12.14 percentage points at a 10% retention budget, and doubling prefill speed. Our code is available at https://github.com/JulietChoo/VisionSelector .",
+   "arxiv": "2510.16598",
+   "authors": [
+    "Jiaying Zhu",
+    "Yurui Zhu",
+    "Xin Lu",
+    "Wenrui Yan",
+    "Dong Li",
+    "Kunlin Liu",
+    "Xueyang Fu",
+    "Zheng-Jun Zha"
+   ],
+   "code": "https://github.com/JulietChoo/VisionSelector",
+   "date": "2025-10-18",
+   "doi": "",
+   "key": "zhu2025visionselector",
+   "labels": {
+    "Budget Allocation": [
+     "Fixed ratio"
+    ],
+    "Pruning Stage": [
+     "Projector / Pre-LLM"
+    ],
+    "Reduction Operation": [
+     "Drop"
+    ],
+    "Scoring Signal": [
+     "Learned predictor"
+    ],
+    "Selection Objective": [
+     "Importance-based"
+    ]
+   },
+   "name": "VisionSelector",
+   "provisional": [
+    "Pruning Stage",
+    "Selection Objective"
+   ],
+   "source": "survey",
+   "title": "VisionSelector: End-to-End Learnable Visual Token Compression for Efficient Multimodal LLMs",
+   "topic": "image-pruning",
+   "url": "",
+   "venue": "ACM Multimedia 2026"
+  },
+  {
+   "abstract": "Despite their powerful capabilities, Multimodal Large Language Models (MLLMs) suffer from considerable computational overhead due to their reliance on massive visual tokens. Recent studies have explored token pruning to alleviate this problem, which typically uses text-vision cross-attention or [CLS] attention to assess and discard redundant visual tokens. In this work, we identify a critical limitation of such attention-first pruning approaches, i.e., they tend to preserve semantically similar tokens, resulting in pronounced performance drops under high pruning ratios. To this end, we propose HoloV, a simple yet effective, plug-and-play visual token pruning framework for efficient inference. Distinct from previous attention-first schemes, HoloV rethinks token retention from a holistic perspective. By adaptively distributing the pruning budget across different spatial crops, HoloV ensures that the retained tokens capture the global visual context rather than isolated salient features. This strategy minimizes representational collapse and maintains task-relevant information even under aggressive pruning. Experimental results demonstrate that our HoloV achieves superior performance across various tasks, MLLM architectures, and pruning ratios compared to SOTA methods. For instance, LLaVA1.5 equipped with HoloV preserves 95.8% of the original performance after pruning 88.9% of visual tokens, achieving superior efficiency-accuracy trade-offs.",
+   "arxiv": "2510.02912",
+   "authors": [
+    "Xin Zou",
+    "Di Lu",
+    "Yizhou Wang",
+    "Yibo Yan",
+    "Yuanhuiyi Lyu",
+    "Xu Zheng",
+    "Linfeng Zhang",
+    "Xuming Hu"
+   ],
+   "code": "",
+   "date": "2025-10-03",
+   "doi": "",
+   "key": "zou2025holov",
+   "labels": {
+    "Budget Allocation": [
+     "Adaptive (input-dependent)"
+    ],
+    "Selection Objective": [
+     "Diversity / coverage-based"
+    ]
+   },
+   "name": "HoloV",
+   "provisional": [
+    "Selection Objective",
+    "Budget Allocation"
+   ],
+   "source": "survey",
+   "title": "Don't Just Chase \"Highlighted Tokens\" in MLLMs: Revisiting Visual Holistic Context Retention",
+   "topic": "image-pruning",
+   "url": "",
+   "venue": "NeurIPS 2025"
+  }
+ ],
+ "views": [
+  {
+   "categories": [
+    "Pre-encoder",
+    "Vision encoder",
+    "Projector / Pre-LLM",
+    "Intra-LLM",
+    "Multi-stage"
+   ],
+   "family": "pruning",
+   "name": "Pruning Stage"
+  },
+  {
+   "categories": [
+    "Query-agnostic",
+    "Query-aware",
+    "Hybrid (agnostic + query-guided)"
+   ],
+   "family": "pruning",
+   "name": "Query Conditioning"
+  },
+  {
+   "categories": [
+    "Importance-based",
+    "Diversity / coverage-based",
+    "Importance--diversity hybrid",
+    "Subspace / reconstruction-based",
+    "Information-theoretic"
+   ],
+   "family": "pruning",
+   "name": "Selection Objective"
+  },
+  {
+   "categories": [
+    "Drop",
+    "Merge / compress"
+   ],
+   "family": "pruning",
+   "name": "Reduction Operation"
+  },
+  {
+   "categories": [
+    "Attention-based",
+    "Feature similarity / geometry",
+    "Spectral / subspace",
+    "Information-theoretic",
+    "Learned predictor"
+   ],
+   "family": "pruning",
+   "name": "Scoring Signal"
+  },
+  {
+   "categories": [
+    "Fixed ratio",
+    "Progressive (layer-wise)",
+    "Adaptive (input-dependent)"
+   ],
+   "family": "pruning",
+   "name": "Budget Allocation"
+  },
+  {
+   "categories": [
+    "Single image",
+    "High-resolution / text-rich",
+    "Multi-image",
+    "Video / streaming"
+   ],
+   "family": "pruning",
+   "name": "Input Scope"
+  },
+  {
+   "categories": [
+    "Vision encoder",
+    "Connector and visual token budget",
+    "Language backbone",
+    "Numerical precision",
+    "Action head (VLA only)"
+   ],
+   "family": "compact",
+   "name": "Component (where)"
+  },
+  {
+   "categories": [
+    "Design-time (native or assembled)",
+    "Training-time (distillation, QAT, learned pruning)",
+    "Post-training (training-free)"
+   ],
+   "family": "compact",
+   "name": "Lifecycle (when)"
+  },
+  {
+   "categories": [
+    "Monolithic single stream",
+    "VLM backbone + action expert",
+    "Dual-system (slow VLM, fast policy)",
+    "Execution-time acceleration"
+   ],
+   "family": "compact",
+   "name": "VLA Coupling and Execution"
+  },
+  {
+   "categories": [
+    "Sub-1B",
+    "1--3B",
+    "3--8B (borderline)"
+   ],
+   "family": "compact",
+   "name": "Scale"
+  }
+ ]
+}
