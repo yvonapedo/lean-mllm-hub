@@ -80,8 +80,9 @@ def main():
     repo = site.get("repo_url", "")
     for token, value in {
         "NAME": html.escape(site["name"]), "DESCRIPTION": html.escape(site["description"]),
-        "SURVEY": link(site.get("survey_url"), "Read the survey"), "TOOL": link(site.get("tool_url"), "Compare models"),
-        "REPO": link(repo, "GitHub"), "SUGGEST": link(repo and repo + "/issues/new", "Suggest a paper"),
+        "PAPER": link(site.get("survey_url"), "Paper") or '<a href="#">Paper (coming soon)</a>',
+        "TOOL": link(site.get("tool_url"), "Compare models"),
+        "SUGGEST": link(repo and repo + "/issues/new", "Suggest a paper"),
         "COUNT": str(len(papers)), "UPDATED": dt.date.fromisoformat(updated).strftime("%-d %B %Y"),
         "VERSION": updated.replace("-", "") + "-" + str(len(payload)), "FALLBACK": fallback(papers),
     }.items():

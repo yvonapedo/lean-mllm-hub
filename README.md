@@ -54,4 +54,4 @@ python3 scripts/build_site.py                         # then open _site/index.ht
 python3 -m unittest discover tests
 ```
 
-Site name, survey link and other links are in `data/site.json`. The survey link stays hidden while `survey_url` is empty.
+Site name, survey link and other links are in `data/site.json`. The header shows "Paper (coming soon)" until you set `survey_url`.
