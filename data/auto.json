@@ -1,5 +1,43 @@
 [
  {
+  "abstract": "As a software-defined mobile robot changes its mission, the memory budget for its vision-language-action policy changes. The policy should lose little success rate at any budget while its inference time should not change. However, the precision of the action module often follows a fixed rule although the suitable rule depends on the budget and the location of the sensitive layers in each policy. To address this problem, we propose a framework that co-designs bit allocation and on-device runtime for both requirements. The allocation needs no such rule and reserves memory for the layers with the largest first-order contribution to the error of the executed actions. The framework loses success rate later and less on average than prior allocations as the budget tightens. Its mean loss over three models at 3 bits is 4 percentage points on LIBERO-Plus and less than half the loss of the best prior allocation. Module-level rules can be harmless in one policy but cost another up to 56 points at a tight budget. The runtime executes every configuration on Jetson AGX Orin with a consistent latency. The policy can thus adapt to the budget of a new mission with nearly the same inference time.",
+  "added": "2027-01-01",
+  "arxiv": "2612.49644",
+  "authors": [
+   "Seongjin Yun",
+   "Seungtae Hong",
+   "Jeong-Si Kim"
+  ],
+  "code": "",
+  "date": "2026-12-31",
+  "doi": "",
+  "labels": {},
+  "source": "auto",
+  "title": "A Budget-Adaptive Deployment Framework for On-Device Vision-Language-Action Models with Mixed Precision",
+  "topic": "compact-vla",
+  "venue": ""
+ },
+ {
+  "abstract": "Dynamic-resolution vision-language models (VLMs) preserve fine detail through thousands of 2D rotary visual tokens, incurring quadratic vision-encoding and prefill costs. Yet recent audits expose a resizing paradox: at matched token budgets, simple pixel resizing often outperforms training-free pruners and mergers on dense scenes, while failing on tight-budget charts and ultra-high-resolution visual search. We trace this paradox to two coupled failures: allocation blindness, where static pruning punches out-of-distribution holes in dense images while resizing blurs tiny targets, and off-manifold compression, where merging and naive selection distort token geometry or waste slots on blank canvas. We present ReSnap, a training-free, zero-threshold framework pairing RD-Router -- which balances cross-scale resize distortion against spatially calibrated effective rank to route each image across pure resizing, pre-scaling, or full-resolution pruning -- with ManifoldSnap, which snaps uncentered foreground weights strictly onto intact tokens via lightweight Voronoi-medoid quantization. Across full benchmarks on Qwen3.5-9B and Qwen3-VL-4B, ReSnap beats resizing and prior methods at every budget while accelerating 4K serving with shorter reasoning traces.",
+  "added": "2027-01-01",
+  "arxiv": "2612.49553",
+  "authors": [
+   "Rui Peng"
+  ],
+  "code": "",
+  "date": "2026-12-31",
+  "doi": "",
+  "labels": {
+   "Reduction Operation": [
+    "Merge / compress"
+   ]
+  },
+  "source": "auto",
+  "title": "When to Resize, When to Prune? Training-Free Visual Token Compression via Rate-Distortion Routing and On-Manifold Selection",
+  "topic": "image-pruning",
+  "venue": ""
+ },
+ {
   "abstract": "Diffusion vision-language models (dVLMs) repeatedly process numerous visual tokens during denoising, incurring substantial inference cost. Visual token compression reduces this cost, but aggressive pruning can discard fine details and merging can blur spatial distinctions. In parallel masked diffusion, one full-resolution step predicts logits for all answer positions simultaneously. Exploiting this property, we keep Step 1 uncompressed, formulate compressed decoding as residual logit estimation, and propose Residual Visual Compression (ReVC), a training-free framework built on dual-space decoupling between token-space compression and logit-space recovery. ReVC measures the Step 1 logit residual via one compressed reference forward and reuses it across steps while compressed tokens track contextual updates. Theoretically, at shared states, residual reuse cancels reference bias to isolate visual--context interaction drift, which governs KL divergence and competitor margins. Across four dVLMs and nine benchmarks, ReVC improves accuracy by 17.7% relative to RedVTP at 90% nominal compression, retaining 97.5% of full-resolution accuracy at 2.71× speedup. On long-sequence generation, ReVC reaches the lowest hallucination and highest recall among compared compressors with 94.5% final-answer retention at 1.96×--2.02× speedup.",
   "added": "2026-12-31",
   "arxiv": "2612.48193",
